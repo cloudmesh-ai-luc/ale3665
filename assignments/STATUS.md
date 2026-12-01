@@ -95,10 +95,53 @@ The instructor requires concrete progress in **local cloud**, **Jetstream2/Chame
 | **Category** | **Confirmed evidence by Dec 1** | **Pending for Dec 3 / Dec 10** |
 | --- | --- | --- |
 | Local cloud — Multipass | The official CLI smoke test passed (8 operation measurements successful); [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6), [provider PR #150](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/150) | Verify result is accepted/merged and document any new validation against the required upstream baseline |
-| Jetstream2 / Chameleon | Prior live VM lifecycle and networking investigations; [PR #151](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/151) and earlier merged Jetstream/Chameleon PRs in section 4 | New official results-repository smoke-test link not yet confirmed; document actual execution or the reason it could not be completed |
+| Jetstream2 / Chameleon | **Jetstream2 manual live create/list/delete lifecycle: PASS**, independently verified and cleaned up on Dec 1; [report](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/aless/smoke-analysis/aless/smoke/jetstream-manual-2026-12-01.md) in [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6). Prior [OpenStack Doctor PR #151](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/151). | **Official Jetstream pytest benchmark not run**; current-period Chameleon benchmark not confirmed. Further testing requires safe unique VM names and cleanup. |
 | Public cloud — AWS / Google / Azure | Provider regression tests and non-destructive Doctor diagnostics; [PR #149](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/149), [PR #152](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/152) | No verified current-period official live VM smoke-test results; confirm authorized accounts, permissions and costs before any live run |
 
-**Results location:** The local benchmark was submitted under `aless/smoke/` in [cloudmesh-ai-vm-results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6). Results for one provider should not be presented as results for another.
+**Results location:** The official local Multipass benchmark and a **separately labeled manual Jetstream2 lifecycle report** are stored under `aless/smoke/` in [cloudmesh-ai-vm-results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6). [Jetstream2 report](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/aless/smoke-analysis/aless/smoke/jetstream-manual-2026-12-01.md). Manual lifecycle evidence is not equivalent to an official pytest benchmark, and results for one provider should not be presented as results for another.
+
+---
+
+## December 1, 2026 — Jetstream2 Live VM Lifecycle Verification
+
+I completed a **manual, live Cloudmesh VM lifecycle smoke test** against Jetstream2 OpenStack and published the documented results to the shared `cloudmesh-ai-vm-results` repository. This is real-cloud execution evidence, distinct from both mocked unit tests and the official Jetstream pytest benchmark.
+
+**Evidence:** [Jetstream2 manual lifecycle report](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/aless/smoke-analysis/aless/smoke/jetstream-manual-2026-12-01.md) · [Results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6) · Commit [`6e07792`](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/commit/6e07792)
+
+### Authentication and configuration
+
+- Replaced expired Jetstream2 application credentials after an OpenStack HTTP 401 error; verified successful token issuance and read-only access to existing servers.
+- Verified the configured image `Featured-Ubuntu22` and flavor `m3.small` (2 vCPUs, 6,144 MB RAM) against the live Jetstream2 catalog.
+- Registered a separate OpenStack SSH keypair, `cloudmesh-smoke-dec2026`, whose fingerprint matches the locally available public key. Preserved the pre-existing `avellucci_ssh` keypair.
+- Selected the existing `auto_allocated_network` by UUID `2993bfcc-cd29-4e6d-ad89-785a68041fb2` and used `--noip` to avoid allocating a floating IP.
+- `cmx vm doctor --cloud jetstream` passed all six Jetstream-specific checks. The overall Doctor report still identified unrelated local minimum-version failures for WSL2 and Multipass; it was **not** an all-PASS report.
+
+### Live test and independently verified outcomes
+
+| **Operation** | **Evidence / result** | **Status** |
+| --- | --- | --- |
+| Authentication | OpenStack token issue returned an expiration timestamp | PASS |
+| Resource discovery | OpenStack images, flavors, networks and keypairs retrieved; Cloudmesh images and flavors listed | PASS |
+| VM creation | `cmx vm start aless-js2-smoke-1201-2333-05f284 --cloud jetstream --noip` | PASS |
+| VM activation | OpenStack independently confirmed `ACTIVE` | PASS |
+| Cloudmesh VM listing | `cmx vm list vms --cloud jetstream` showed the test VM | PASS |
+| VM inspection | OpenStack verified image, flavor and keypair | PASS |
+| VM deletion request | `cmx vm delete aless-js2-smoke-1201-2333-05f284 --cloud jetstream` succeeded | PASS |
+| Deletion completion | Subsequent OpenStack ID-based check returned not found; final server listing excluded temporary VM | PASS |
+| Existing-resource protection | `secure-ai-devops` remained `SHELVED_OFFLOADED` | PASS |
+
+**Temporary VM:** `aless-js2-smoke-1201-2333-05f284`  
+**OpenStack instance ID:** `0c6b4042-5e36-4f95-999f-6fff936071ab`  
+**Final state:** Temporary VM deleted and independently confirmed absent; pre-existing VM untouched.
+
+### Observations and remaining work
+
+- OpenStack deletion is asynchronous: the instance was briefly still visible as `ACTIVE` immediately after Cloudmesh reported successful deletion, but it disappeared on a subsequent check. This does **not**, by itself, establish a Cloudmesh defect.
+- Cloudmesh's displayed CPU value for the retrieved flavor was `Unknown` despite OpenStack reporting 2 vCPUs. This is an observation for future investigation, **not a validated bug or submitted code fix**.
+- The **official Jetstream pytest smoke suite was not run**; the published Markdown file is a manual lifecycle report, not benchmark JSON/TXT.
+- No remote SSH connection or VM workload was executed in this run. No floating IP was assigned.
+- Chameleon and AWS/Google/Azure current-period official smoke-test results remain unverified. Any future live runs require authorization and resource/cost safeguards.
+- The Jetstream2 report is included in the already-open [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6); no separate PR was created.
 
 ---
 
@@ -1238,7 +1281,7 @@ The following GitHub pages provide direct evidence of my development activity:
 - [OpenStack Doctor PR #151](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/151)
 - [AWS lookup PR #152](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/152)
 - [Libcloud lookup PR #164 — rejected](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/164)
-- [Multipass smoke-test results PR #6 — open](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6)
+- [Multipass benchmark and Jetstream2 manual smoke evidence PR #6 — open](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6)
 - [Circular-import fix PR #183 — open](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/183)
 - [VM Doctor JSON test fix PR #184 — open](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/184)
 
@@ -1286,7 +1329,7 @@ This work also reinforces the need to manage API tokens securely.
 
 ## 12. Remaining Work
 
-The earlier catch-up checklist is recorded as completed. The additional December 3 and December 10 requirements remain separate: provider-specific progress and corresponding results-repository evidence must be documented. I have submitted the local Multipass result, while current-period official Jetstream/Chameleon and public-cloud smoke-test results are not yet confirmed. My remaining activities also include further development and evaluation of my individual project.
+The earlier catch-up checklist is recorded as completed. The additional December 3 and December 10 requirements remain separate: provider-specific progress and corresponding results-repository evidence must be documented. I have submitted the official local Multipass result and documented a successful **manual live Jetstream2 VM lifecycle test** in [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6). The current-period **official** Jetstream/Chameleon and public-cloud benchmarks are not yet confirmed. My remaining activities also include further development and evaluation of my individual project.
 
 - [ ] Continue development of the AI-Powered Lecture Slide Generator.
 - [ ] Test and document cloud deployment.
@@ -1321,7 +1364,7 @@ The next phase of the individual project involves completing the slide-generatio
 - [PR #151 — OpenStack Doctor Diagnostics (Closed)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/151)
 - [PR #152 — AWS Instance Lookup (Closed)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/152)
 - [PR #164 — Libcloud Shared Lookup (Rejected)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/164)
-- [PR #6 — Multipass Smoke-Test Results (Open)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6)
+- [PR #6 — Multipass Benchmark and Jetstream2 Manual Smoke Evidence (Open)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6)
 - [PR #183 — Provider Import-Order Regression Fix (Open)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/183)
 - [PR #184 — VM Doctor JSON Test Isolation (Open)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/184)
 
