@@ -2,46 +2,45 @@
 
 ---
 
-| **Student Information** | **Details** |
-|---|---|
-| **Student** | Alessandra Vellucci Solari |
-| **GitHub Username** | `ale3665` |
-| **Course** | Cloud, AI & DevOps |
-| **Instructor** | Professor Gregor von Laszewski |
-| **Course Repository** | [cloudmesh-ai-luc/ale3665](https://github.com/cloudmesh-ai-luc/ale3665) |
-| **Individual Project** | AI-Powered Lecture Slide Generator |
-| **Last Updated** | November 17, 2026 |
+| **Student Information** | **Details**                                                             |
+| ----------------------- | ----------------------------------------------------------------------- |
+| **Student**             | Alessandra Vellucci Solari                                              |
+| **GitHub Username**     | `ale3665`                                                               |
+| **Course**              | Cloud, AI & DevOps                                                      |
+| **Instructor**          | Professor Gregor von Laszewski                                          |
+| **Course Repository**   | [cloudmesh-ai-luc/ale3665](https://github.com/cloudmesh-ai-luc/ale3665) |
+| **Individual Project**  | AI-Powered Lecture Slide Generator                                      |
+| **Last Updated**        | December 1, 2026                                                       |
 
 ---
 
-
-* due Thus Nov 19/26: 
-    * What concrete progress did you make in your local cloud
-       * include urls to pull requests and/or issues
-    * What progress have you made in chameleon and/or jetstream
-       * include urls to pull requests and/or issues
-     * What progress have you made in your public cloud such as aws, azure, gcp
-        * include urls to pull requests and/or issues
-* due Thus Dec 03: 
-    * What concrete progress did you make in your local cloud
-       * include urls to pull requests and/or issues
-        * include the link to your smoke test results in cloudmesh-ai-vm-results
-    * What progress have you made in chameleon and/or jetstream
-        * include urls to pull requests and/or issues
-        * include the link to your smoke test results in cloudmesh-ai-vm-results
-     * What progress have you made in your public cloud such as aws, azure, gcp
-        * include urls to pull requests and/or issues
-        * include the link to your smoke test results in cloudmesh-ai-vm-results
-* due Thus Dec 10: 
-    * What concrete progress did you make in your local cloud
-       * include urls to pull requests and/or issues
-        * include the link to your smoke test results in cloudmesh-ai-vm-results
-    * What progress have you made in chameleon and/or jetstream
-        * include urls to pull requests and/or issues
-        * include the link to your smoke test results in cloudmesh-ai-vm-results
-     * What progress have you made in your public cloud such as aws, azure, gcp
-        * include urls to pull requests and/or issues
-        * include the link to your smoke test results in cloudmesh-ai-vm-results
+- due Thus Nov 19/26:
+  - What concrete progress did you make in your local cloud
+    - include urls to pull requests and/or issues
+  - What progress have you made in chameleon and/or jetstream
+    - include urls to pull requests and/or issues
+  - What progress have you made in your public cloud such as aws, azure, gcp
+    - include urls to pull requests and/or issues
+- due Thus Dec 03:
+  - What concrete progress did you make in your local cloud
+    - include urls to pull requests and/or issues
+    - include the link to your smoke test results in cloudmesh-ai-vm-results
+  - What progress have you made in chameleon and/or jetstream
+    - include urls to pull requests and/or issues
+    - include the link to your smoke test results in cloudmesh-ai-vm-results
+  - What progress have you made in your public cloud such as aws, azure, gcp
+    - include urls to pull requests and/or issues
+    - include the link to your smoke test results in cloudmesh-ai-vm-results
+- due Thus Dec 10:
+  - What concrete progress did you make in your local cloud
+    - include urls to pull requests and/or issues
+    - include the link to your smoke test results in cloudmesh-ai-vm-results
+  - What progress have you made in chameleon and/or jetstream
+    - include urls to pull requests and/or issues
+    - include the link to your smoke test results in cloudmesh-ai-vm-results
+  - What progress have you made in your public cloud such as aws, azure, gcp
+    - include urls to pull requests and/or issues
+    - include the link to your smoke test results in cloudmesh-ai-vm-results
 
 ## Weekly Cloud Infrastructure Progress — November 16–22, 2026
 
@@ -52,7 +51,9 @@ I configured and validated Multipass as a local virtual machine provider using U
 I also investigated missing image information in Multipass VM listings and submitted a regression-tested correction.
 
 **Evidence:**
+
 - [PR #150 — Multipass VM image reporting](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/150)
+- [Multipass benchmark submission — results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6)
 
 **Outcome:** Local Multipass functionality was validated. The PR was subsequently closed without a GitHub merge, and the upstream implementation requires separate verification.
 
@@ -63,6 +64,7 @@ I performed live Jetstream2 validation involving VM provisioning, SSH connectivi
 I also investigated the OpenStack SDK diagnostic issue involving `defaults.json` and evaluated the behavior of Cloudmesh VM Doctor.
 
 **Evidence:**
+
 - [PR #151 — OpenStack VM Doctor diagnostics](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/151)
 
 **Outcome:** Jetstream2 lifecycle testing was successful. The instructor requested an SDK-based rather than CLI-fallback approach for Doctor; PR #151 was closed without merge.
@@ -74,6 +76,7 @@ I worked on AWS and Google provider reliability through Apache Libcloud. This in
 I submitted changes related to Google error handling and AWS VM identity resolution.
 
 **Evidence:**
+
 - [PR #149 — Provider error handling](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/149)
 - [PR #152 — AWS instance lookup](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/152)
 
@@ -85,7 +88,20 @@ This work reinforced the importance of implementing common behavior at the corre
 
 All PRs listed above retain their original GitHub review history, including the instructor's requested changes and decisions.
 
-          
+## Progress Reporting — December 3 and December 10, 2026
+
+The instructor requires concrete progress in **local cloud**, **Jetstream2/Chameleon**, and **public cloud (AWS/Azure/GCP)** for each date, with relevant PR/issue URLs and a matching smoke-test result link. The following is a December 1 evidence baseline, **not a claim that the December 3 or December 10 assignments are finished**.
+
+| **Category** | **Confirmed evidence by Dec 1** | **Pending for Dec 3 / Dec 10** |
+| --- | --- | --- |
+| Local cloud — Multipass | The official CLI smoke test passed (8 operation measurements successful); [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6), [provider PR #150](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/150) | Verify result is accepted/merged and document any new validation against the required upstream baseline |
+| Jetstream2 / Chameleon | Prior live VM lifecycle and networking investigations; [PR #151](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/151) and earlier merged Jetstream/Chameleon PRs in section 4 | New official results-repository smoke-test link not yet confirmed; document actual execution or the reason it could not be completed |
+| Public cloud — AWS / Google / Azure | Provider regression tests and non-destructive Doctor diagnostics; [PR #149](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/149), [PR #152](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/152) | No verified current-period official live VM smoke-test results; confirm authorized accounts, permissions and costs before any live run |
+
+**Results location:** The local benchmark was submitted under `aless/smoke/` in [cloudmesh-ai-vm-results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6). Results for one provider should not be presented as results for another.
+
+---
+
 ## 1. Overview
 
 My coursework focuses on cloud computing infrastructure, DevOps workflows, virtual machine management, open-weight large language models, cloud automation, and AI application development.
@@ -96,7 +112,7 @@ I have also contributed to the shared `cloudmesh-ai-vm` repository by identifyin
 
 ### Development Environment
 
-| Component           | Technology / Configuration      | Status                              |
+| **Component**       | **Technology / Configuration**  | **Status**                          |
 | ------------------- | ------------------------------- | ----------------------------------- |
 | Operating System    | Windows 11                      | Configured                          |
 | Linux Environment   | Ubuntu 24.04 WSL2               | Working                             |
@@ -110,7 +126,7 @@ I have also contributed to the shared `cloudmesh-ai-vm` repository by identifyin
 | Local LLM           | Ollama                          | Installed on Windows                |
 | Cloud LLM           | Jetstream OpenAI-compatible API | Configured                          |
 | AI Coding Extension | Cline                           | Configured                          |
-| Local VM Provider   | Multipass                       | Verification pending                |
+| Local VM Provider   | Multipass                       | Lifecycle smoke test completed      |
 | Research Cloud      | Jetstream2                      | Configuration and testing performed |
 | Research Cloud      | Chameleon                       | Configuration and testing performed |
 | Public Cloud        | AWS                             | Deployment planned                  |
@@ -129,19 +145,20 @@ Initially, the `conda` command was unavailable. After inspecting the system, I l
 
 The Cloudmesh environment was found at:
 
-```text
+```
 /home/aless/.venvs/cloudmesh-ai-vm/
+
 ```
 
 Activation:
 
-```bash
+```
 source ~/.venvs/cloudmesh-ai-vm/bin/activate
 ```
 
 Verification:
 
-```bash
+```
 which python
 python --version
 which cmx
@@ -150,15 +167,17 @@ python -m pip show cloudmesh-ai-vm
 
 The installed package was identified as:
 
-```text
+```
 Name: cloudmesh-ai-vm
 Version: 0.1.0
+
 ```
 
 The Python executable was located at:
 
-```text
+```
 /home/aless/.venvs/cloudmesh-ai-vm/bin/python
+
 ```
 
 I also confirmed that the `cmx` command was available.
@@ -175,25 +194,28 @@ The system contained RSA, ECDSA, and Ed25519 SSH keys.
 
 Initial GitHub authentication attempts returned:
 
-```text
+```
 Permission denied (publickey).
+
 ```
 
 The existing SSH configuration included an entry for Loyola University's Dijkstra HPC environment:
 
-```ssh
+```
 Host dijkstra.cs.luc.edu
     User avelluccisolari
+
 ```
 
 I preserved this configuration and added GitHub-specific SSH settings.
 
-```ssh
+```
 Host github.com
     HostName github.com
     User git
     IdentityFile ~/.ssh/id_ed25519
     IdentitiesOnly yes
+
 ```
 
 I registered the SSH public key on GitHub with the title:
@@ -202,7 +224,7 @@ I registered the SSH public key on GitHub with the title:
 
 Verification command:
 
-```bash
+```
 ssh -T git@github.com
 ```
 
@@ -212,24 +234,26 @@ ssh -T git@github.com
 
 The main individual course repository is located at:
 
-```text
+```
 ~/ale3665
+
 ```
 
 I created a separate class workspace:
 
-```bash
+```
 mkdir -p ~/work
 ```
 
 The required Cloudmesh repositories are:
 
-```text
+```
 ~/work/
     ale3665/
     cloudmesh-ai-common/
     cloudmesh-ai-vm/
     cloudmesh-ai-llm-mock/
+
 ```
 
 This organization keeps the original individual project separate from the additional course repositories.
@@ -242,7 +266,7 @@ The existing project files and uncommitted changes were preserved.
 
 I verified the availability of the required command-line tools.
 
-```bash
+```
 for tool in git curl jq make; do
     if command -v "$tool" >/dev/null 2>&1; then
         echo "PASS: $tool"
@@ -254,12 +278,12 @@ done
 
 Initial results:
 
-| Utility | Status            |
-| ------- | ----------------- |
-| Git     | Installed         |
-| curl    | Installed         |
-| make    | Installed         |
-| jq      | Initially missing |
+| **Utility** | **Status**        |
+| ----------- | ----------------- |
+| Git         | Installed         |
+| curl        | Installed         |
+| make        | Installed         |
+| jq          | Initially missing |
 
 The missing `jq` dependency was identified for installation.
 
@@ -271,7 +295,7 @@ I configured Visual Studio Code for development using Ubuntu WSL2 and Git Bash.
 
 The individual repository can be opened from Ubuntu with:
 
-```bash
+```
 cd ~/ale3665
 code .
 ```
@@ -288,7 +312,7 @@ I configured the Cline extension in Visual Studio Code to communicate with the J
 
 Configuration:
 
-| Setting        | Configuration            |
+| **Setting**    | **Configuration**        |
 | -------------- | ------------------------ |
 | API Provider   | OpenAI Compatible        |
 | Server         | Jetstream LLM            |
@@ -311,7 +335,7 @@ The implementation uses the OpenAI Python client with a configurable API endpoin
 
 Example environment configuration:
 
-```bash
+```
 export JETSTREAM_BASE_URL="https://llm.jetstream-cloud.org/api"
 export JETSTREAM_MODEL="gpt-oss-120b"
 ```
@@ -320,8 +344,9 @@ The actual model and endpoint must match the Jetstream configuration.
 
 The planned interactive client is:
 
-```text
+```
 jetstream_chat.py
+
 ```
 
 The terminal client is designed to support:
@@ -336,7 +361,7 @@ The terminal client is designed to support:
 
 Execution:
 
-```bash
+```
 python jetstream_chat.py
 ```
 
@@ -348,9 +373,9 @@ The purpose is to demonstrate direct inference from Python independently of the 
 
 The remaining cloud infrastructure tests include:
 
-| Provider          | Test Scope             | Status                   |
+| **Provider**      | **Test Scope**         | **Status**               |
 | ----------------- | ---------------------- | ------------------------ |
-| Local / Multipass | VM lifecycle           | Pending                  |
+| Local / Multipass | VM lifecycle           | Passed on Nov 20         |
 | Jetstream2        | OpenStack VM lifecycle | Pending final smoke test |
 | Chameleon         | Cloud VM lifecycle     | Pending final smoke test |
 
@@ -392,7 +417,7 @@ The application is designed to support:
 
 The selected technologies include:
 
-| Component               | Technology                 |
+| **Component**           | **Technology**             |
 | ----------------------- | -------------------------- |
 | Backend                 | FastAPI                    |
 | Language                | Python                     |
@@ -407,7 +432,7 @@ The selected technologies include:
 
 Project structure:
 
-```text
+```
 src/
     lecture_slide_generator/
         main.py
@@ -420,6 +445,7 @@ project/
     presentation/
 
 tests/
+
 ```
 
 ### 3.4 API Development
@@ -428,14 +454,16 @@ The application includes two principal API workflows.
 
 **Topic-based generation:**
 
-```text
+```
 POST /generate-from-topic
+
 ```
 
 **PDF-based generation:**
 
-```text
+```
 POST /generate-from-pdfs
+
 ```
 
 The topic workflow is designed to generate educational content from a user-defined subject.
@@ -485,46 +513,75 @@ The development process involved reproducing failures, identifying the affected 
 
 As verified on November 17, 2026:
 
-| Metric                      | Count |
-| --------------------------- | ----: |
-| Total PRs authored          |    20 |
-| Merged through GitHub       |    11 |
-| Closed without GitHub merge |     8 |
-| Currently open              |     1 |
+| **Metric**                  | **Count** |
+| --------------------------- | --------- |
+| Total PRs authored          | 20        |
+| Merged through GitHub       | 11        |
+| Closed without GitHub merge | 8         |
+| Currently open              | 1         |
 
 Nineteen pull requests were submitted to `cloudmesh-ai/cloudmesh-ai-vm`, and one was submitted to `cloudmesh-ai-luc/example`.
 
 Some work from closed pull requests was incorporated into the development branch directly by the maintainer, rather than through GitHub's standard merge operation.
 
+**Updated verification — December 1, 2026:** The historical November 17 table above remains preserved for chronology. The up-to-date count is:
+
+| **Repository / status** | **Count** |
+| --- | ---: |
+| Cloudmesh AI VM PRs submitted | 24 |
+| Cloudmesh AI VM PRs merged through GitHub | 11 |
+| Cloudmesh AI VM PRs closed without merge | 13 |
+| Cloudmesh AI VM PRs currently open | 0 |
+| Separate course-practice PR (`cloudmesh-ai-luc/example` #1) | 1 open |
+| Separate smoke-test results PR (`cloudmesh-ai-vm-results` #6) | 1 open |
+| **Total PRs across all three repositories** | **26** |
+
+The current count includes five additional Cloudmesh AI VM PRs (#149, #150, #151, #152, and #164) submitted in November after the original October PR history. PRs closed without merge are **not** reported as merged; some related functionality was subsequently implemented upstream through other changes.
+
+
 ### 4.3 Pull Request History
 
-| PR                                                               | Date   | Description                                           | Status                                     |
-| ---------------------------------------------------------------- | ------ | ----------------------------------------------------- | ------------------------------------------ |
-| [#91](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/91)   | Oct 24 | Provision temporary Jetstream launch key              | Closed, not merged                         |
-| [#90](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/90)   | Oct 24 | Read Jetstream flavor from configuration              | Merged                                     |
-| [#89](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/89)   | Oct 24 | Use configured cloud usernames in smoke-test VM names | Merged                                     |
-| [#88](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/88)   | Oct 24 | Preserve VM Doctor strict-mode exit status            | Closed, manually integrated work reported  |
-| [#87](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/87)   | Oct 24 | Resolve lifecycle smoke-test merge conflicts          | Closed, not merged                         |
-| [#86](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/86)   | Oct 24 | Detect OpenStack network readiness                    | Merged                                     |
-| [#85](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/85)   | Oct 23 | Provision Jetstream launch key                        | Closed, not merged                         |
-| [#84](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/84)   | Oct 23 | Correct Jetstream flavor                              | Closed, not merged                         |
-| [#83](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/83)   | Oct 23 | Correct Jetstream Ubuntu image                        | Merged                                     |
-| [#82](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/82)   | Oct 23 | Correct Chameleon stopped status                      | Merged                                     |
-| [#81](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/81)   | Oct 23 | Verify provider-level SSH keypairs                    | Closed, not merged                         |
-| [#80](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/80)   | Oct 23 | Improve Chameleon SSH connectivity                    | Merged                                     |
-| [#79](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/79)   | Oct 23 | Correct Chameleon keypair naming                      | Merged                                     |
-| [#78](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/78)   | Oct 22 | Use correct Chameleon Ubuntu image                    | Merged                                     |
-| [#77](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/77)   | Oct 22 | Add contributor documentation                         | Merged                                     |
-| [#76](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/76)   | Oct 22 | Initial contributor documentation                     | Closed, not merged                         |
-| [#75](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/75)   | Oct 22 | Implement `cmx vm doctor`                             | Closed, manually integrated work confirmed |
-| [#74](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/74)   | Oct 22 | Restore unit-test baseline                            | Merged                                     |
-| [#73](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/73)   | Oct 20 | Fix Jetstream typing imports                          | Merged                                     |
-| [example #1](https://github.com/cloudmesh-ai-luc/example/pull/1) | Oct 9  | Correct project resource section typos                | Open                                       |
+| **PR**                                                           | **Date** | **Description**                                       | **Status**                                 |
+| ---------------------------------------------------------------- | -------- | ----------------------------------------------------- | ------------------------------------------ |
+| [#91](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/91)   | Oct 24   | Provision temporary Jetstream launch key              | Closed, not merged                         |
+| [#90](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/90)   | Oct 24   | Read Jetstream flavor from configuration              | Merged                                     |
+| [#89](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/89)   | Oct 24   | Use configured cloud usernames in smoke-test VM names | Merged                                     |
+| [#88](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/88)   | Oct 24   | Preserve VM Doctor strict-mode exit status            | Closed, manually integrated work reported  |
+| [#87](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/87)   | Oct 24   | Resolve lifecycle smoke-test merge conflicts          | Closed, not merged                         |
+| [#86](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/86)   | Oct 24   | Detect OpenStack network readiness                    | Merged                                     |
+| [#85](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/85)   | Oct 23   | Provision Jetstream launch key                        | Closed, not merged                         |
+| [#84](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/84)   | Oct 23   | Correct Jetstream flavor                              | Closed, not merged                         |
+| [#83](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/83)   | Oct 23   | Correct Jetstream Ubuntu image                        | Merged                                     |
+| [#82](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/82)   | Oct 23   | Correct Chameleon stopped status                      | Merged                                     |
+| [#81](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/81)   | Oct 23   | Verify provider-level SSH keypairs                    | Closed, not merged                         |
+| [#80](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/80)   | Oct 23   | Improve Chameleon SSH connectivity                    | Merged                                     |
+| [#79](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/79)   | Oct 23   | Correct Chameleon keypair naming                      | Merged                                     |
+| [#78](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/78)   | Oct 22   | Use correct Chameleon Ubuntu image                    | Merged                                     |
+| [#77](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/77)   | Oct 22   | Add contributor documentation                         | Merged                                     |
+| [#76](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/76)   | Oct 22   | Initial contributor documentation                     | Closed, not merged                         |
+| [#75](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/75)   | Oct 22   | Implement `cmx vm doctor`                             | Closed, manually integrated work confirmed |
+| [#74](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/74)   | Oct 22   | Restore unit-test baseline                            | Merged                                     |
+| [#73](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/73)   | Oct 20   | Fix Jetstream typing imports                          | Merged                                     |
+| [example #1](https://github.com/cloudmesh-ai-luc/example/pull/1) | Oct 9    | Correct project resource section typos                | Open                                       |
+
+#### Additional PRs — November 19–21, 2026
+
+| **PR** | **Submitted (UTC)** | **Description** | **Verified status (Dec 1)** |
+| --- | --- | --- | --- |
+| [#149](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/149) | Nov 19 | AWS, Azure, and Google provider error handling | Closed without merge |
+| [#150](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/150) | Nov 19 | Include the image release in Multipass VM listings | Closed without merge |
+| [#151](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/151) | Nov 19 | OpenStack VM Doctor diagnostics | Closed without merge; changes requested |
+| [#152](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/152) | Nov 20 | AWS VM identity resolution | Closed without merge; clarification/revision requested |
+| [#164](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/164) | Nov 21 | Libcloud ID-first lookup and regression tests | Closed without merge; rejected |
+
+**Maintainer clarification for #164:** Cloudmesh's VM lookup contract is **name-first, then ID**, not ID-first. The test deliberately asserted a different contract and should not be presented as evidence of a defect in the upstream code. The upstream implementation explicitly documents name precedence.
+
+**Separate results submission:** [cloudmesh-ai-vm-results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6) remains open. It contains the official local Multipass CLI benchmark JSON and TXT output, the comparative report, an analysis script, and charts. It is separate from the 24 Cloudmesh AI VM code PRs.
+
 
 ### 4.4 VM Doctor Command
 
-**Pull Request:** [#75 — Feature: cmx vm doctor](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/75)
-**Follow-up:** [#88 — Preserve Doctor Strict Exit Status](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/88)
+**Pull Request:** [#75 — Feature: cmx vm doctor](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/75) **Follow-up:** [#88 — Preserve Doctor Strict Exit Status](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/88)
 
 I developed and submitted the `cmx vm doctor` command to provide a non-destructive diagnostic interface for virtual machine providers.
 
@@ -542,7 +599,7 @@ The implementation provides:
 
 Example commands:
 
-```bash
+```
 cmx vm doctor
 cmx vm doctor --cloud multipass
 cmx vm doctor --cloud aws
@@ -554,12 +611,13 @@ cmx vm doctor --cloud multipass --strict
 
 The original pull request documented:
 
-```text
+```
 Doctor tests:
 5 passed
 
 Full unit suite:
 105 passed, 1 warning
+
 ```
 
 The implementation also included tests for healthy provider configurations, missing requirements, configuration failures, provider information errors, and strict-mode behavior.
@@ -584,12 +642,13 @@ I submitted PR #88 to address this issue.
 
 The focused test results were:
 
-```text
+```
 Before:
 4 passed, 1 failed
 
 After:
 5 passed
+
 ```
 
 In PR #88, the professor further confirmed that he had integrated the changes while requesting complete smoke-test revalidation.
@@ -612,14 +671,15 @@ Fixed an import-time failure caused by missing `Optional` and `Any` imports.
 
 Validation:
 
-```bash
+```
 pytest tests/unit/test_jetstream_manager.py -q
 ```
 
 Result reported in the pull request:
 
-```text
+```
 7 passed
+
 ```
 
 **Status:** Merged.
@@ -628,8 +688,9 @@ Result reported in the pull request:
 
 Corrected the smoke-test image configuration to use the available:
 
-```text
+```
 Featured-Ubuntu22
+
 ```
 
 **Status:** Merged.
@@ -650,8 +711,9 @@ Removed the hard-coded `m1.small` flavor from the Jetstream smoke-test setup.
 
 The test was updated to read the configured flavor from:
 
-```text
+```
 config.clouds.jetstream.flavor
+
 ```
 
 The pull request documented successful compilation, Git diff checks, and smoke-test collection across six providers.
@@ -668,8 +730,9 @@ I investigated and addressed several issues affecting Chameleon VM provisioning 
 
 Updated the Chameleon smoke test to use:
 
-```text
+```
 CC-Ubuntu22.04
+
 ```
 
 instead of a nonexistent image name.
@@ -694,8 +757,9 @@ Improved the smoke-test SSH workflow by using the correct temporary keypair and 
 
 Real Chameleon testing showed that OpenStack reports stopped VM instances as:
 
-```text
+```
 SHUTOFF
+
 ```
 
 The smoke-test configuration previously expected `stopped`, which caused a timeout.
@@ -712,8 +776,9 @@ Updated the smoke-test naming logic to use the cloud account username rather tha
 
 The shared naming pattern follows:
 
-```text
+```
 test-<username>-smoke-<uuid>
+
 ```
 
 Validation included:
@@ -747,16 +812,16 @@ The changes included:
 
 The following submissions were closed without GitHub merges:
 
-| PR  | Work                                           |
-| --- | ---------------------------------------------- |
-| #91 | Jetstream temporary launch-key provisioning    |
-| #88 | VM Doctor strict-mode error handling           |
-| #87 | Lifecycle smoke-test merge-conflict resolution |
-| #85 | Jetstream SSH key provisioning                 |
-| #84 | Jetstream flavor correction                    |
-| #81 | Provider-level cloud keypair verification      |
-| #76 | Contributor documentation                      |
-| #75 | VM Doctor implementation                       |
+| **PR** | **Work**                                       |
+| ------ | ---------------------------------------------- |
+| #91    | Jetstream temporary launch-key provisioning    |
+| #88    | VM Doctor strict-mode error handling           |
+| #87    | Lifecycle smoke-test merge-conflict resolution |
+| #85    | Jetstream SSH key provisioning                 |
+| #84    | Jetstream flavor correction                    |
+| #81    | Provider-level cloud keypair verification      |
+| #76    | Contributor documentation                      |
+| #75    | VM Doctor implementation                       |
 
 Some pull requests required revisions, conflicted with concurrent changes, or were superseded by other work.
 
@@ -793,11 +858,12 @@ The development process involved examining provider configuration files, SSH aut
 
 The Cloudmesh environment included Python packages such as:
 
-```text
+```
 cloudmesh-ai-vm
 openstacksdk
 apache-libcloud
 python-openstackclient
+
 ```
 
 Configuration work included exploring images and flavors, understanding cloud authentication, and investigating smoke-test behavior.
@@ -832,7 +898,7 @@ This pull request was created to practice contributing changes to a shared cours
 
 The exercise involved editing documentation and submitting the changes through GitHub's pull-request workflow.
 
-**Status as of November 17, 2026:** Open.
+**Status as verified December 1, 2026:** Open.
 
 ### 6.2 Course Repository Management
 
@@ -887,7 +953,7 @@ Multipass was selected as the planned local VM provider for the individual proje
 
 Activities included exploring VM management concepts and preparing command-line tooling.
 
-Installation and lifecycle tests still require final verification for the current environment.
+The local Multipass lifecycle was subsequently verified through the official CLI smoke test on November 20, 2026; the result was submitted in [smoke-test PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6).
 
 ### 7.5 Cloud Provider Exploration
 
@@ -973,9 +1039,10 @@ Supports the eventual deployment of the application on virtual machines.
 
 The application defines two main generation endpoints:
 
-```text
+```
 POST /generate-from-topic
 POST /generate-from-pdfs
+
 ```
 
 The endpoints separate topic-based generation from document-based generation.
@@ -988,13 +1055,13 @@ The application is developed primarily using Windows 11 and Ubuntu WSL2.
 
 The infrastructure plan uses:
 
-| Environment    | Purpose                            |
-| -------------- | ---------------------------------- |
-| Windows / WSL2 | Development                        |
-| Ollama         | Local inference                    |
-| Multipass      | Local VM deployment                |
-| Jetstream2     | Open-weight LLM / cloud deployment |
-| AWS            | Public cloud deployment            |
+| **Environment** | **Purpose**                        |
+| --------------- | ---------------------------------- |
+| Windows / WSL2  | Development                        |
+| Ollama          | Local inference                    |
+| Multipass       | Local VM deployment                |
+| Jetstream2      | Open-weight LLM / cloud deployment |
+| AWS             | Public cloud deployment            |
 
 ### 8.7 Remaining Project Tasks
 
@@ -1012,19 +1079,19 @@ The infrastructure plan uses:
 
 ## 9. Course Catch-Up Requirements
 
-The Cloudmesh AI catch-up requirements have been completed, including development environment setup, cloud-provider testing, GitHub contributions, LLM integration, and the required competency activities.
+The following table records the previously reported **course catch-up checklist**, as documented at the time. Its checkmarks should not be interpreted as confirmation that all **new December 3 and December 10 provider-specific results-repository smoke-test evidence** has been submitted. The local Multipass results have been verified; official new Jetstream/Chameleon and public-cloud benchmark results have not yet been verified for those deadlines.
 
-| # | Requirement | Status |
-|---|---|---|
-| 1 | SSH key and GitHub authentication | ✅ Completed |
-| 2 | Class workspace and required repositories | ✅ Completed |
-| 3 | Bash utilities | ✅ Completed |
-| 4 | Jetstream LLM and Cline inference | ✅ Completed |
-| 5 | Local, Jetstream2, and Chameleon smoke tests | ✅ Completed |
-| 6 | Cloudmesh provider pull request requirement | ✅ Completed |
-| 7 | SSH, Bash, and GitHub competency recording | ✅ Completed |
-| 8 | Piazza review and notifications | ✅ Completed |
-| 9 | Mandatory proficiency check | ✅ Completed |
+| **#** | **Requirement**                              | **Status**  |
+| ----- | -------------------------------------------- | ----------- |
+| 1     | SSH key and GitHub authentication            | ✅ Completed |
+| 2     | Class workspace and required repositories    | ✅ Completed |
+| 3     | Bash utilities                               | ✅ Completed |
+| 4     | Jetstream LLM and Cline inference            | ✅ Completed |
+| 5     | Local, Jetstream2, and Chameleon smoke tests | ✅ Completed |
+| 6     | Cloudmesh provider pull request requirement  | ✅ Completed |
+| 7     | SSH, Bash, and GitHub competency recording   | ✅ Completed |
+| 8     | Piazza review and notifications              | ✅ Completed |
+| 9     | Mandatory proficiency check                  | ✅ Completed |
 
 ### 9.1 Cloud Infrastructure Testing
 
@@ -1063,7 +1130,7 @@ The Cloudmesh AI catch-up requirements have been completed, including developmen
 
 Verified:
 
-```bash
+```
 source ~/.venvs/cloudmesh-ai-vm/bin/activate
 
 which python
@@ -1076,7 +1143,7 @@ which cmx
 
 Verification:
 
-```bash
+```
 ssh -T git@github.com
 ```
 
@@ -1084,7 +1151,7 @@ ssh -T git@github.com
 
 Verification:
 
-```bash
+```
 cmx --help
 cmx vm --help
 ```
@@ -1093,7 +1160,7 @@ cmx vm --help
 
 Planned execution:
 
-```bash
+```
 python jetstream_chat.py
 ```
 
@@ -1108,6 +1175,12 @@ The following GitHub pages provide direct evidence of my development activity:
 - [VM Doctor PR #75](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/75)
 - [VM Doctor Follow-up PR #88](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/88)
 - [Unit-Test Baseline PR #74](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/74)
+- [Provider error-handling PR #149](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/149)
+- [Multipass reporting PR #150](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/150)
+- [OpenStack Doctor PR #151](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/151)
+- [AWS lookup PR #152](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/152)
+- [Libcloud lookup PR #164 — rejected](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/164)
+- [Multipass smoke-test results PR #6 — open](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6)
 
 ---
 
@@ -1153,7 +1226,7 @@ This work also reinforces the need to manage API tokens securely.
 
 ## 12. Remaining Work
 
-The Cloudmesh catch-up checklist is complete. My remaining activities focus on further development and evaluation of my individual project.
+The earlier catch-up checklist is recorded as completed. The additional December 3 and December 10 requirements remain separate: provider-specific progress and corresponding results-repository evidence must be documented. I have submitted the local Multipass result, while current-period official Jetstream/Chameleon and public-cloud smoke-test results are not yet confirmed. My remaining activities also include further development and evaluation of my individual project.
 
 - [ ] Continue development of the AI-Powered Lecture Slide Generator.
 - [ ] Test and document cloud deployment.
@@ -1183,17 +1256,23 @@ The next phase of the individual project involves completing the slide-generatio
 - [PR #74 — Unit-Test Baseline](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/74)
 - [PR #86 — OpenStack Network Readiness](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/86)
 - [PR #90 — Jetstream Flavor Configuration](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/90)
+- [PR #149 — Cloud Provider Error Handling (Closed)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/149)
+- [PR #150 — Multipass VM Image Reporting (Closed)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/150)
+- [PR #151 — OpenStack Doctor Diagnostics (Closed)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/151)
+- [PR #152 — AWS Instance Lookup (Closed)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/152)
+- [PR #164 — Libcloud Shared Lookup (Rejected)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/164)
+- [PR #6 — Multipass Smoke-Test Results (Open)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6)
 
 ---
 
 ## 14. Overall Status
 
-As of November 17, 2026, my coursework has included development environment configuration, cloud-provider exploration, AI application development, Cloudmesh AI tooling, and contributions to the upstream Cloudmesh AI VM project.
+As of December 1, 2026, my coursework has included development environment configuration, cloud-provider exploration, AI application development, Cloudmesh AI tooling, and contributions to the upstream Cloudmesh AI VM project.
 
-I have authored **20 GitHub pull requests**, including **11 formally merged pull requests**. Additional VM Doctor work was confirmed as manually integrated by the project maintainer.
+I have authored **26 GitHub pull requests across three repositories**: **24 Cloudmesh AI VM PRs** (11 merged through GitHub, 13 closed without merge), **one open course-practice PR**, and **one open smoke-test results PR**. Relevant VM Doctor work was confirmed as manually integrated by the project maintainer; that does not change the GitHub merge counts.
 
 The individual AI-Powered Lecture Slide Generator project has progressed through architecture planning, API development, LLM integration, and infrastructure preparation.
 
-The current priorities are completing the required cloud smoke tests, validating inference results, finalizing the individual application, and submitting the remaining course competency evidence.
+The current priorities are documenting the December 3 and December 10 cloud progress and provider-specific smoke-test evidence, validating the latest upstream Cloudmesh implementation, testing LLM inference, and finalizing the individual application.
 
 All future updates will record actual execution results, supporting evidence, and confirmed completion status.
