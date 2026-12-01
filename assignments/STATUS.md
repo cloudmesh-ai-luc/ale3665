@@ -102,6 +102,64 @@ The instructor requires concrete progress in **local cloud**, **Jetstream2/Chame
 
 ---
 
+## December 1, 2026 — Upstream Cloudmesh AI VM Regression Fixes
+
+On December 1, I investigated the current `cloudmesh-ai/cloudmesh-ai-vm` `dev3` branch in an isolated development worktree. I identified two independent, reproducible issues, implemented focused changes, and submitted separate pull requests. Neither PR has been merged as of this update.
+
+### PR #183 — Prevent circular imports during provider discovery
+
+**Pull request:** [#183 — Fix circular imports during provider discovery](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/183)  
+**Source branch:** `fix/provider-import-order`  
+**Target branch:** `dev3`  
+**Status:** Open, awaiting maintainer review.
+
+**Issue investigated:** The sequence in which Cloudmesh modules were imported affected provider registration and VM Doctor command discovery. Independent Python subprocesses reproduced missing providers and missing commands when providers, `LibcloudManager`, or `CloudBaseManager` were imported before the CLI.
+
+**Implementation:**
+- Deferred imports of the existing `sanitize_output` utility in `CloudBaseManager.py` until output methods execute.
+- Deferred the same utility import in `logger.py` until the logging filter executes.
+- Added `tests/unit/test_provider_import_order.py` to verify four different import sequences in separate subprocesses.
+- Preserved existing redaction patterns and provider lifecycle behavior.
+
+**Evidence and tests:**
+- Original import-order tests: **3 failed, 1 passed**.
+- After the correction: **4 passed**.
+- Combined focused import-order and OpenStack security tests: **5 passed**.
+- Separate credential-masking checks for manager output and logger messages: **both passed**.
+- Full unit suite: **306 passed, 1 failed, 1 skipped**.
+- The sole failure, `test_doctor_json_output`, was separately reproduced on an unmodified upstream `dev3` worktree at commit `4bbcad0`.
+- With that pre-existing Doctor test deselected: **306 passed, 1 skipped, 1 deselected**.
+
+**Scope:** Three modified or added files; no VM provisioning or live cloud resource changes.
+
+### PR #184 — Make VM Doctor JSON test independent of host versions
+
+**Pull request:** [#184 — Isolate Doctor JSON test from host tool versions](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/184)  
+**Source branch:** `fix/doctor-json-environment-checks`  
+**Target branch:** `dev3`  
+**Status:** Open, awaiting maintainer review.
+
+**Issue investigated:** `test_doctor_json_output` used a mocked healthy provider but still checked actual WSL2, Lima, Multipass, and Apache Libcloud versions from the computer running the test. On my machine, the JSON response reported two failures where the test expected zero. The exact failure was reproduced on clean upstream code.
+
+**Implementation:**
+- Mocked the external versions with deterministic values meeting the current minimums: WSL2 `3.0.5`, Lima `2.3.0`, Multipass `1.17.2`, and Apache Libcloud `3.9.1`.
+- Retained the test's existing JSON structure and rendering assertions.
+- Changed only `tests/unit/test_vm_doctor.py`; production Doctor behavior was not modified.
+
+**Evidence and tests:**
+- Previously failing JSON test: **1 passed**.
+- Complete VM Doctor test module: **6 passed**.
+- Entire unit-test suite on the separate `dev3` branch: **303 passed, 1 skipped, 0 failed**, with no exclusions.
+- `git diff --check`: passed.
+
+### December 1 Contribution Summary
+
+Both PRs were submitted to the correct upstream `dev3` branch and independently verified on GitHub. PR #183 contained exactly three files; PR #184 contained exactly one test file. Both were open and mergeable at verification time; they were not yet accepted or merged.
+
+These are code-quality and automated-testing contributions, not substitutes for the separate Multipass, Jetstream2/Chameleon, and public-cloud smoke-test evidence requested for December 3 and December 10.
+
+---
+
 ## 1. Overview
 
 My coursework focuses on cloud computing infrastructure, DevOps workflows, virtual machine management, open-weight large language models, cloud automation, and AI application development.
@@ -1181,6 +1239,8 @@ The following GitHub pages provide direct evidence of my development activity:
 - [AWS lookup PR #152](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/152)
 - [Libcloud lookup PR #164 — rejected](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/164)
 - [Multipass smoke-test results PR #6 — open](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6)
+- [Circular-import fix PR #183 — open](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/183)
+- [VM Doctor JSON test fix PR #184 — open](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/184)
 
 ---
 
@@ -1262,6 +1322,8 @@ The next phase of the individual project involves completing the slide-generatio
 - [PR #152 — AWS Instance Lookup (Closed)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/152)
 - [PR #164 — Libcloud Shared Lookup (Rejected)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/164)
 - [PR #6 — Multipass Smoke-Test Results (Open)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6)
+- [PR #183 — Provider Import-Order Regression Fix (Open)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/183)
+- [PR #184 — VM Doctor JSON Test Isolation (Open)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/184)
 
 ---
 
@@ -1269,7 +1331,7 @@ The next phase of the individual project involves completing the slide-generatio
 
 As of December 1, 2026, my coursework has included development environment configuration, cloud-provider exploration, AI application development, Cloudmesh AI tooling, and contributions to the upstream Cloudmesh AI VM project.
 
-I have authored **26 GitHub pull requests across three repositories**: **24 Cloudmesh AI VM PRs** (11 merged through GitHub, 13 closed without merge), **one open course-practice PR**, and **one open smoke-test results PR**. Relevant VM Doctor work was confirmed as manually integrated by the project maintainer; that does not change the GitHub merge counts.
+Including the two submissions on December 1, the documented total is **28 GitHub pull requests across three repositories**: **26 Cloudmesh AI VM PRs** (11 merged through GitHub, 13 closed without merge, and 2 open), **one open course-practice PR**, and **one open smoke-test results PR**. Relevant VM Doctor work was confirmed as manually integrated by the project maintainer; that does not change the GitHub merge counts.
 
 The individual AI-Powered Lecture Slide Generator project has progressed through architecture planning, API development, LLM integration, and infrastructure preparation.
 
