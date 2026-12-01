@@ -42,6 +42,49 @@
      * What progress have you made in your public cloud such as aws, azure, gcp
         * include urls to pull requests and/or issues
         * include the link to your smoke test results in cloudmesh-ai-vm-results
+
+## Weekly Cloud Infrastructure Progress — November 16–22, 2026
+
+### Local Cloud — Multipass
+
+I configured and validated Multipass as a local virtual machine provider using Ubuntu WSL2 on Windows. My work included troubleshooting Cloudmesh provider configuration, testing the virtual machine lifecycle, and verifying VM information retrieval.
+
+I also investigated missing image information in Multipass VM listings and submitted a regression-tested correction.
+
+**Evidence:**
+- [PR #150 — Multipass VM image reporting](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/150)
+
+**Outcome:** Local Multipass functionality was validated. The PR was subsequently closed without a GitHub merge, and the upstream implementation requires separate verification.
+
+### Research Cloud — Jetstream2 and OpenStack
+
+I performed live Jetstream2 validation involving VM provisioning, SSH connectivity, remote command execution, floating IP management, and temporary resource cleanup.
+
+I also investigated the OpenStack SDK diagnostic issue involving `defaults.json` and evaluated the behavior of Cloudmesh VM Doctor.
+
+**Evidence:**
+- [PR #151 — OpenStack VM Doctor diagnostics](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/151)
+
+**Outcome:** Jetstream2 lifecycle testing was successful. The instructor requested an SDK-based rather than CLI-fallback approach for Doctor; PR #151 was closed without merge.
+
+### Public Cloud — AWS and Google Cloud
+
+I worked on AWS and Google provider reliability through Apache Libcloud. This included provider initialization, exception handling, instance lookup behavior, and automated regression tests.
+
+I submitted changes related to Google error handling and AWS VM identity resolution.
+
+**Evidence:**
+- [PR #149 — Provider error handling](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/149)
+- [PR #152 — AWS instance lookup](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/152)
+
+**Outcome:** Automated tests and provider diagnostics were performed. The instructor subsequently preferred a provider-independent lookup approach, and PR #152 was rejected. Live AWS and Google VM deployments were not established as part of this work.
+
+### Engineering Lessons
+
+This work reinforced the importance of implementing common behavior at the correct abstraction layer, verifying Apache Libcloud interfaces before developing provider-specific solutions, and distinguishing mocked regression tests from real cloud smoke tests.
+
+All PRs listed above retain their original GitHub review history, including the instructor's requested changes and decisions.
+
           
 ## 1. Overview
 
