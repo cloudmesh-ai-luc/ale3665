@@ -10,7 +10,7 @@
 | **Instructor**          | Professor Gregor von Laszewski                                          |
 | **Course Repository**   | [cloudmesh-ai-luc/ale3665](https://github.com/cloudmesh-ai-luc/ale3665) |
 | **Individual Project**  | AI-Powered Lecture Slide Generator                                      |
-| **Last Updated**        | December 1, 2026                                                       |
+| **Last Updated**        | December 2, 2026                                                       |
 
 ---
 
@@ -95,10 +95,10 @@ The instructor requires concrete progress in **local cloud**, **Jetstream2/Chame
 | **Category** | **Confirmed evidence by Dec 1** | **Pending for Dec 3 / Dec 10** |
 | --- | --- | --- |
 | Local cloud — Multipass | The official CLI smoke test passed (8 operation measurements successful); [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6), [provider PR #150](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/150) | Verify result is accepted/merged and document any new validation against the required upstream baseline |
-| Jetstream2 / Chameleon | **Jetstream2 manual live create/list/delete lifecycle: PASS**, independently verified and cleaned up on Dec 1; [report](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/aless/smoke-analysis/aless/smoke/jetstream-manual-2026-12-01.md) in [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6). Prior [OpenStack Doctor PR #151](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/151). | **Official Jetstream pytest benchmark not run**; current-period Chameleon benchmark not confirmed. Further testing requires safe unique VM names and cleanup. |
+| Jetstream2 / Chameleon | **Jetstream2 manual live create/list/delete lifecycle: PASS**, independently verified and cleaned up on Dec 1; [report](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/aless/smoke-analysis/aless/smoke/jetstream-manual-2026-12-01.md) in [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6). Prior [OpenStack Doctor PR #151](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/151). | **Adapted safety-focused Jetstream2 pytest smoke test completed: 1 passed (60.98 s), four successful timed operations**, with benchmark JSON/TXT in [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6). **Unmodified official Jetstream suite was not executed.** Chameleon KVM@TACC: provider, lease activation, and cleanup verified; two VM launches failed in Nova scheduling (PARTIAL PASS). |
 | Public cloud — AWS / Google / Azure | Provider regression tests and non-destructive Doctor diagnostics; [PR #149](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/149), [PR #152](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/152) | No verified current-period official live VM smoke-test results; confirm authorized accounts, permissions and costs before any live run |
 
-**Results location:** The official local Multipass benchmark and a **separately labeled manual Jetstream2 lifecycle report** are stored under `aless/smoke/` in [cloudmesh-ai-vm-results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6). [Jetstream2 report](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/aless/smoke-analysis/aless/smoke/jetstream-manual-2026-12-01.md). Manual lifecycle evidence is not equivalent to an official pytest benchmark, and results for one provider should not be presented as results for another.
+**Results location:** The Multipass benchmark, **separately labeled manual Jetstream2 lifecycle report**, and **adapted safety-focused Jetstream2 pytest benchmark (JSON/TXT)** are stored under `aless/smoke/` in [cloudmesh-ai-vm-results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6). [Jetstream2 manual report](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/aless/smoke-analysis/aless/smoke/jetstream-manual-2026-12-01.md) · [Adapted Jetstream2 benchmark JSON](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/aless/smoke-analysis/aless/smoke/jetstream-safe-cli-aless-2026-12-01--18-21.json) · [Benchmark TXT](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/aless/smoke-analysis/aless/smoke/jetstream-safe-cli-aless-2026-12-01--18-21.txt). These tests are not the unmodified official Jetstream suite. Chameleon has no successful end-to-end benchmark to publish yet.
 
 ---
 
@@ -138,10 +138,67 @@ I completed a **manual, live Cloudmesh VM lifecycle smoke test** against Jetstre
 
 - OpenStack deletion is asynchronous: the instance was briefly still visible as `ACTIVE` immediately after Cloudmesh reported successful deletion, but it disappeared on a subsequent check. This does **not**, by itself, establish a Cloudmesh defect.
 - Cloudmesh's displayed CPU value for the retrieved flavor was `Unknown` despite OpenStack reporting 2 vCPUs. This is an observation for future investigation, **not a validated bug or submitted code fix**.
-- The **official Jetstream pytest smoke suite was not run**; the published Markdown file is a manual lifecycle report, not benchmark JSON/TXT.
+- The **unmodified official Jetstream pytest smoke suite was not run**; the Markdown file is a manual lifecycle report. A separate adapted, safety-focused Jetstream2 pytest smoke run subsequently passed and produced benchmark JSON/TXT (see December 2 update).
 - No remote SSH connection or VM workload was executed in this run. No floating IP was assigned.
-- Chameleon and AWS/Google/Azure current-period official smoke-test results remain unverified. Any future live runs require authorization and resource/cost safeguards.
+- Chameleon KVM@TACC was subsequently tested on December 2; its provider and lease operations passed, but both live VM launches entered `ERROR` at Nova scheduling. AWS/Google/Azure current-period official smoke-test results remain unverified. Any future live runs require authorization and resource/cost safeguards.
 - The Jetstream2 report is included in the already-open [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6); no separate PR was created.
+
+---
+
+## December 2, 2026 — Chameleon KVM@TACC Live Validation (Partial Pass)
+
+**Status: PARTIAL PASS — Provider, authentication, SSH keypair, Blazar reservation lifecycle, and targeted cleanup validated; VM provisioning did not pass.** This result is not an end-to-end Chameleon benchmark.
+
+I validated Chameleon KVM@TACC under the Cloudmesh Client allocation `CH-817419` using `cloudmesh-ai-vm` version `7.2.0.dev1` and the OpenStack CLI.
+
+### Setup and provider verification
+
+- Replaced expired Chameleon application credentials following an HTTP 401 response; confirmed token issuance and read-only OpenStack access.
+- Verified image `CC-Ubuntu22.04`, base flavor `m1.small` (1 vCPU, 2,048 MB RAM, 20 GB disk), `sharednet1`, and existing SSH keypairs.
+- Set the Chameleon `key_path` to `~/.ssh/id_rsa.pub` and reused an existing keypair whose stored public key matched the local key exactly. The initial private-key path had caused Cloudmesh to attempt an unnecessary keypair update with `Incorrect padding`.
+- Identified a repository-root `keystoneauth1` import-shadowing issue during standalone Python investigation; the installed library imported correctly outside the repository directory.
+- `cmx vm doctor --cloud chameleon` returned **HEALTHY**, all checks PASS.
+- Created and removed a preliminary manually managed Blazar lease after confirming that `cmx vm start` creates its **own** lease; avoided overlapping reservations.
+
+### Live Cloudmesh attempts and verified results
+
+Both commands used `cmx vm start <unique-name> --cloud chameleon --duration 1h --noip` with the supported Ubuntu image and base flavor. Cloudmesh reused the matching SSH key and successfully created and activated a Blazar lease in both runs.
+
+| **Attempt (UTC, Dec 2)** | **VM ID** | **Lease ID** | **Result** |
+| --- | --- | --- | --- |
+| `aless-chameleon-smoke-1202-052438` | `7c923498-d58c-4f90-8e58-cc92ff38150e` | `d1b24a72-8de5-4348-ab1d-2925f55b226c` | Lease ACTIVE; VM ERROR; subsequently deleted |
+| `aless-chameleon-retry-1202-053748` | `9ce6255b-392f-4bb6-b247-3cd023f0d8fb` | `2fd25d02-00a8-451c-83b4-4f0b7d8bc2cd` | Lease ACTIVE; VM ERROR; subsequently deleted |
+
+**Primary observed failure:** The first instance's Nova fault was `No valid host was found. There are not enough hosts available.` Nova action records for both VM creations show `conductor_schedule_and_build_instances` with `result: Error` and no compute host assigned. The second attempt failed in the same stage; no further detailed scheduler traceback was exposed to the project account.
+
+**Secondary failure:** Once the VMs entered `ERROR`, Cloudmesh attempted to save `cloudmesh_lease_id` metadata, resulting in HTTP 409 because Nova disallowed updating metadata in that state. This is a consequence of the earlier provisioning error, not proof that metadata assignment caused the scheduling failure.
+
+**Diagnostic request IDs:** `req-c60714b6-72ca-41c3-a492-2ffc900a99cc` and `req-d4eaced8-07b1-4da5-ac7c-299a8cf17a90`.
+
+### Additional scheduling investigation
+
+- The KVM@TACC Flavor Calendar displayed reported `m1.small` capacity. Project quota and image-size checks did not identify an obvious mismatch; a reported calendar capacity does not guarantee a Nova scheduling match.
+- Discovered an earlier team lease, `24139903-a74b-4786-b747-c1673ffcbb5b`, whose November 9 `end_lease` event is `ERROR` even though its reservation still reports `active` and its reservation-specific flavor remains in the catalog. The relationship, if any, to the December 2 failures is **unconfirmed**. No changes were made to this historical lease.
+- Accessed the Placement API successfully (HTTP 200) and listed 198 resource providers, but allocation-candidate and resource-class queries were denied by project policy (HTTP 403). Hypervisor and compute-service administrative queries were also forbidden. This prevents confirmation of the underlying scheduling constraint from available project-level diagnostics.
+
+### Cleanup and outcome
+
+- Both failed instances were deleted and independently confirmed absent (`No Server found`).
+- Both test leases were deleted and independently confirmed absent (`Not Found`). No surviving smoke-test instances or leases were observed.
+- **Validated:** authentication, Doctor, image/flavor discovery, SSH public-key matching, automatic lease creation/activation, fault capture, and targeted cleanup.
+- **Not validated:** reaching VM `ACTIVE`, successful Cloudmesh listing of a running Chameleon VM, or a complete Chameleon lifecycle benchmark. Do **not** label this provider's full lifecycle as PASS.
+- **Next:** share Nova request IDs with the instructor or Chameleon support for scheduler/Placement diagnosis; consider a supported alternative Chameleon site only after confirming authorization and configuration. Avoid repeated identical resource-consuming launches.
+
+---
+
+## December 2, 2026 — Jetstream2 Adapted Safe Pytest Benchmark
+
+Following the manual Jetstream2 lifecycle success, I ran an **adapted safety-focused pytest smoke test** rather than the unmodified official suite. The adaptation uses a unique VM name, `--noip`, independent post-deletion verification, and guarded cleanup; it avoids the official test's potentially destructive predictable-name handling.
+
+- **Result:** `1 passed in 60.98s`.
+- **Timed benchmark operations:** start `29.2594s`, list `1.9036s`, delete `5.0537s`, and deletion verification `11.4088s` — all reported `ok`.
+- **Evidence:** [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6) · [benchmark JSON](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/aless/smoke-analysis/aless/smoke/jetstream-safe-cli-aless-2026-12-01--18-21.json) · [benchmark TXT](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/aless/smoke-analysis/aless/smoke/jetstream-safe-cli-aless-2026-12-01--18-21.txt) · results commit [`262fc19`](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/commit/262fc19).
+- **Scope distinction:** This is a real-cloud **adapted** test, not the unmodified upstream Jetstream2 smoke suite; no claim of an official-suite PASS is made. The pre-existing `secure-ai-devops` VM was preserved.
 
 ---
 
