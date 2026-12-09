@@ -10,7 +10,7 @@
 | **Instructor**          | Professor Gregor von Laszewski                                          |
 | **Course Repository**   | [cloudmesh-ai-luc/ale3665](https://github.com/cloudmesh-ai-luc/ale3665) |
 | **Individual Project**  | AI-Powered Lecture Slide Generator                                      |
-| **Last Updated**        | December 2, 2026                                                       |
+| **Last Updated**        | December 8, 2026                                                       |
 
 ---
 
@@ -41,6 +41,44 @@
   - What progress have you made in your public cloud such as aws, azure, gcp
     - include urls to pull requests and/or issues
     - include the link to your smoke test results in cloudmesh-ai-vm-results
+
+## Final VM Development Update — December 8, 2026
+
+**Current direction:** Following the instructor's guidance, I am concluding additional contributions to the shared Cloudmesh AI VM codebase and concentrating on my individual project, the **AI-Powered Lecture Slide Generator**. This is a change of development priority, not a claim that all prior smoke-test deliverables passed or were merged.
+
+### Local cloud — Multipass
+
+- Configured and tested Multipass in Ubuntu WSL2, including Cloudmesh provider diagnostics, VM lifecycle operations, and reporting.
+- Submitted [PR #150 — Multipass image reporting](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/150). The PR was closed without a GitHub merge.
+- The local Multipass benchmark and supporting evidence are included in [cloudmesh-ai-vm-results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6).
+- No additional upstream Multipass development is planned in this phase.
+
+### Research cloud — Jetstream2 and Chameleon
+
+- Previously completed a manual live Jetstream2 VM create/list/delete lifecycle and an adapted safety-focused pytest smoke test. The latter reported **1 passed in 60.98 seconds**; reports and benchmark files are included in [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6). These are documented separately from the unmodified official smoke suite.
+- Previously investigated Chameleon KVM@TACC. Authentication, diagnostics, reservations, and cleanup succeeded, but live VM provisioning reached Nova scheduling errors; an end-to-end Chameleon smoke-test pass was **not** established.
+- Investigated Chameleon provisioning issues in [PR #197](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/197) and [PR #198](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/198). PR #197 was closed; review and merge history remain available on GitHub.
+- Submitted [PR #199 — Fix Chameleon VM deletion targeting and floating-IP ownership safety](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/199), targeting the instructor's **`class`** branch.
+- For PR #199, the local verification reported **14 passing Chameleon unit tests, 126 passing tests in the full unit suite**, Python syntax and diff checks, and a mocked wildcard-selection check. **No live Chameleon deletion was performed for PR #199.** The PR is a submitted contribution, not reported as merged.
+- Identified risky session-wide smoke cleanup and pre-creation deletion in the shared VM repository. A separate `class` smoke-cleanup safety worktree was created, but this work was **not submitted** as another pull request; no live destructive tests were run in that investigation.
+
+### Public cloud — AWS and Google Cloud
+
+- Prior provider testing addressed configuration, diagnostic behavior, error handling, and instance lookup, including [PR #149](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/149) and [PR #152](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/152).
+- Unit and mock-based validation must not be represented as live AWS or Google Cloud deployment. New provider-specific official December smoke results are not verified in this record.
+- AWS and Google Cloud remain planned **application deployment/evaluation** environments for the individual project, rather than new upstream VM code contributions.
+
+### Evidence, limitations, and handoff
+
+- Main upstream code repository: [cloudmesh-ai/cloudmesh-ai-vm](https://github.com/cloudmesh-ai/cloudmesh-ai-vm)
+- Newest Chameleon safety contribution: [PR #199](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/199)
+- Previous Chameleon provisioning contribution: [PR #198](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/198)
+- Available submitted smoke-test evidence: [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6)
+- The December 3 and December 10 reporting prompts remain in this document as historical course requirements. The available evidence is reported accurately; **unverified provider-specific results are not marked complete**.
+
+**Next priority:** Develop and evaluate the [AI-Powered Lecture Slide Generator](../project/project.md): topic-to-slides and PDF-to-slides workflows, multiple PDF inputs, audience/style/slide-count controls, source-content preservation, open-weight LLM integration, presentation export, and reproducible application testing. The project infrastructure plan includes **Multipass, Jetstream2, AWS, and Google Cloud**. Deployment results will be recorded only when actually verified.
+
+---
 
 ## Weekly Cloud Infrastructure Progress — November 16–22, 2026
 
@@ -1386,11 +1424,12 @@ This work also reinforces the need to manage API tokens securely.
 
 ## 12. Remaining Work
 
-The earlier catch-up checklist is recorded as completed. The additional December 3 and December 10 requirements remain separate: provider-specific progress and corresponding results-repository evidence must be documented. I have submitted the official local Multipass result and documented a successful **manual live Jetstream2 VM lifecycle test** in [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6). The current-period **official** Jetstream/Chameleon and public-cloud benchmarks are not yet confirmed. My remaining activities also include further development and evaluation of my individual project.
+Following the instructor's direction, no additional upstream Cloudmesh VM implementation work is planned in this course phase. Earlier December 3 and December 10 reporting prompts are retained above, and unverified official provider-specific benchmarks remain explicitly unverified. The Multipass and Jetstream2 evidence already submitted in [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6) is documented in its actual scope. The remaining development priority is the individual **AI-Powered Lecture Slide Generator** and its application-specific tests, deployment evidence, evaluation, and presentation.
 
 - [ ] Continue development of the AI-Powered Lecture Slide Generator.
 - [ ] Test and document cloud deployment.
-- [ ] Update weekly coursework documentation with final results.
+- [x] Document the December 8 Cloudmesh VM development handoff and current evidence.
+- [ ] Add verified final application/deployment results as they become available.
 
 ### Next Development Priorities
 
@@ -1424,6 +1463,9 @@ The next phase of the individual project involves completing the slide-generatio
 - [PR #6 — Multipass Benchmark and Jetstream2 Manual Smoke Evidence (Open)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6)
 - [PR #183 — Provider Import-Order Regression Fix (Open)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/183)
 - [PR #184 — VM Doctor JSON Test Isolation (Open)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/184)
+- [PR #197 — Chameleon KVM@TACC reservation scheduler hint (Closed)](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/197)
+- [PR #198 — Chameleon provisioning diagnostics](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/198)
+- [PR #199 — Chameleon deletion targeting and floating-IP ownership safety](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/199)
 
 ---
 
@@ -1435,6 +1477,6 @@ Including the two submissions on December 1, the documented total is **28 GitHub
 
 The individual AI-Powered Lecture Slide Generator project has progressed through architecture planning, API development, LLM integration, and infrastructure preparation.
 
-The current priorities are documenting the December 3 and December 10 cloud progress and provider-specific smoke-test evidence, validating the latest upstream Cloudmesh implementation, testing LLM inference, and finalizing the individual application.
+**December 8 update:** The instructor's guidance is to stop adding upstream Cloudmesh VM code contributions and focus on the individual AI-Powered Lecture Slide Generator. PR #199 is submitted against `class`, and the latest local regression tests passed. The historical December 1 PR counts above are retained as of that date, not presented as current totals. Pending official smoke-test evidence is not represented as passed. My active priority is to finish and validate the individual application, its four-environment deployment/evaluation where feasible, and final documentation and presentation.
 
 All future updates will record actual execution results, supporting evidence, and confirmed completion status.
