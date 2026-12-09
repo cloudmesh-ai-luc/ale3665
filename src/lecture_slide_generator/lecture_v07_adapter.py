@@ -9,7 +9,7 @@ import json
 from .educational_sequencer import sequence_slides
 from .teaching_unit_extractor import ask_qwen
 from collections import Counter
-
+from .quality_selector_v08 import select_teaching_units
 from .planner_v07 import plan_slides
 from .teaching_unit_extractor import (
     MAX_CHUNKS,
@@ -133,9 +133,27 @@ def create_outline_v07(
 
     # The standalone planner handles deduplication and refuses
     # to silently reduce the requested slide count.
-    result = plan_slides(units, title, count)
-    result["slides"] = order_lecture_slides(result["slides"])
+    import os
 
+    if os.getenv("LECTURE_QUALITY", "v07").lower() == "v08":
+        selected_units = select_teaching_units(
+            units,
+            [document["source_id"] for document in documents],
+            count,
+        )
+    else:
+        selected_units = units
+
+    if os.getenv("LECTURE_QUALITY", "v07").lower() == "v08":
+        from .depth_v08 import enrich_selected_units
+        from .sequencing_v08 import order_slides_v08
+        selected_units = enrich_selected_units(selected_units, documents)
+    result = plan_slides(selected_units, title, count)
+    if os.getenv("LECTURE_QUALITY", "v07").lower() == "v08":
+        result["slides"] = order_slides_v08(result["slides"], caller=ask_qwen)
+    else:
+        result["slides"] = order_lecture_slides(result["slides"])
+    
     outline = []
 
     for slide in result["slides"][1:]:
