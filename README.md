@@ -1,11 +1,49 @@
 # Alessandra Vellucci
 # ale3665
 
-*  Accounts: [ale3665](https://piazza.com/class/mt5rkdsycb31c3/post/18)
+**Course repository:** [cloudmesh-ai-luc/ale3665](https://github.com/cloudmesh-ai-luc/ale3665)  
+**Piazza account post:** [ale3665](https://piazza.com/class/mt5rkdsycb31c3/post/18)
 
-Note:
-*  put files in `<repor>/assignments/week3/`
-*  Update all YOURREPO
+## Course overview and documentation
+
+This repository maintains my weekly cloud computing and DevOps assignments, infrastructure experiments, and individual AI development project. The original Week 1–4 assignment checklists and associated evidence are preserved below.
+
+| Resource | Description |
+| --- | --- |
+| [Weekly DevOps status](assignments/STATUS.md) | Detailed chronological progress, tests, contributions, limitations, and project priorities |
+| [Individual project proposal](project/project.md) | AI-Powered Lecture Slide Generator requirements, architecture, and evaluation plan |
+| [Week 3 documentation](assignments/week3/vms.md) | Virtual machine exercises and evidence |
+| [Week 4 documentation](assignments/week4/README.md) | Local, Jetstream2, Chameleon, and Python exercises |
+| [Cloudmesh AI VM contributions](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pulls?q=is%3Apr+author%3Aale3665) | Upstream pull request history |
+| [Cloudmesh smoke-test results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6) | Submitted Multipass and Jetstream2 evidence |
+
+## Final Cloudmesh VM contribution status — December 8, 2026
+
+Following the instructor's guidance, I am concluding further upstream Cloudmesh AI VM development contributions and focusing on my **AI-Powered Lecture Slide Generator**. Throughout the semester, I contributed to provider configuration, CLI diagnostics, VM lifecycle validation, error handling, regression tests, and GitHub reviews for local, research, and public-cloud environments.
+
+My latest contribution, [PR #199 — Chameleon VM deletion targeting and floating-IP ownership safety](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/199), targets the professor's `class` branch. Its changes remove unsafe deletion fallbacks, verify VM identities, and reuse the verified server during floating-IP cleanup. **Local validation:** 14 passing Chameleon unit tests, 126 passing tests in the complete unit suite, and a mocked wildcard-matching check. **No live Chameleon deletion was performed for this PR**, and submission is not equivalent to an upstream merge.
+
+Earlier infrastructure evidence includes a successful local Multipass smoke benchmark and documented Jetstream2 manual and adapted smoke testing in [results PR #6](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/6). Chameleon KVM@TACC live provisioning attempts encountered scheduling failures, so a complete Chameleon lifecycle benchmark was not verified. AWS and Google Cloud provider tests and diagnostics should not be represented as new live-cloud smoke benchmarks. A separate smoke-test cleanup safety investigation remains **unfinished and unsubmitted**; I will not pursue additional upstream VM changes for this course phase.
+
+For the full dated record, original PR links, individual test details, and limitations, see [assignments/STATUS.md](assignments/STATUS.md).
+
+## Individual project — AI-Powered Lecture Slide Generator
+
+**Current priority:** Develop, validate, demonstrate, and document a lecture-slide generation application for educators. The intended workflows are generation from a topic prompt and adaptation of existing lecture PDFs, including multiple PDFs in a single request. Planned capabilities include configurable audience level, slide count and style, structured slide content, content-preservation checks, presentation export, and integration with a self-hosted open-weight LLM.
+
+| Component | Selected approach |
+| --- | --- |
+| Development | Windows / Ubuntu WSL2, Python |
+| Application | FastAPI backend and browser-based frontend |
+| LLM | Open-weight model through Ollama or a compatible hosted endpoint |
+| Inputs | Lecture topic or uploaded PDF materials |
+| Infrastructure evaluation | Multipass, Jetstream2, AWS, and Google Cloud |
+
+Work remaining includes end-to-end application tests, PDF-grounding quality checks, model inference validation, deployment evidence, and the final presentation. The four-provider deployment and evaluation goals are **project milestones, not claims of completed deployment**. Details: [project/project.md](project/project.md).
+
+---
+
+## Weekly assignment archive
 
 ## Week 4 Tasks (Due Sep 24, 2026, 9am)
 
