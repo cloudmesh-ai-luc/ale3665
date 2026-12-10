@@ -1,0 +1,34 @@
+{
+  "provider": "aws",
+  "url": "http://127.0.0.1:8002",
+  "checked_at_utc": "2026-12-10T04:33:39.701923+00:00",
+  "checks": {
+    "/health": {
+      "status": 200,
+      "seconds": 0.062,
+      "bytes": 20,
+      "ok": true
+    },
+    "/lecture-workspace": {
+      "status": 200,
+      "seconds": 0.102,
+      "bytes": 16368,
+      "ok": true
+    },
+    "outline": {
+      "status": 200,
+      "seconds": 56.755,
+      "ok": true,
+      "slides": 12,
+      "sources": 3
+    },
+    "export": {
+      "status": 200,
+      "seconds": 0.244,
+      "pptx_bytes": 48296,
+      "slides": 12,
+      "ok": true
+    }
+  },
+  "success": true
+}
