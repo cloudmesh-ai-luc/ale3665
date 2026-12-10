@@ -1,4 +1,21 @@
 # Alessandra Vellucci
+
+<!-- FINAL-LECTURE-PROJECT-LINKS -->
+## AI-Powered Lecture Slide Generator — Final Project
+
+**Final status:** Implementation and end-to-end verification completed
+across Multipass, Jetstream2, AWS EC2, and Google Compute Engine.
+All four environments successfully generated a 12-slide PowerPoint
+from three source PDFs using Qwen2.5:7B via Windows-hosted Ollama.
+
+- [Original project proposal](project/project.md)
+- [Final project documentation](project/README.md)
+- [Final implementation and evaluation report](project/final_implementation_report.md)
+- [10-minute technical demonstration](project/demo_walkthrough.md)
+- [Four-provider verification results](deploy/PROVIDER_STATUS.md)
+
+**Validation:** 46 automated regression tests passed.
+
 # ale3665
 
 *  Accounts: [ale3665](https://piazza.com/class/mt5rkdsycb31c3/post/18)
