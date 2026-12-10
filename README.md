@@ -8,8 +8,8 @@ across Multipass, Jetstream2, AWS EC2, and Google Compute Engine.
 All four environments successfully generated a 12-slide PowerPoint
 from three source PDFs using Qwen2.5:7B via Windows-hosted Ollama.
 
-- [Original project proposal](project/project.md)
-- [Final project documentation](project/README.md)
+- [Original project proposal](project/midterm.md)
+- [Final project documentation](project/project.md)
 - [Final implementation and evaluation report](project/final_implementation_report.md)
 - [Four-provider verification results](deploy/PROVIDER_STATUS.md)
 
