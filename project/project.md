@@ -637,7 +637,6 @@ Taken together, the implementation and evidence provide a concrete demonstration
 | Original project proposal/midterm | [`project/midterm.md`](midterm.md) | Original goals, designs and proposed evaluation |
 | Project overview | [`project/README.md`](README.md) | Navigation and quick overview |
 | Supplementary technical report | [`project/final_implementation_report.md`](final_implementation_report.md) | Concise final technical summary |
-| Ten-minute technical walkthrough | [`project/demo_walkthrough.md`](demo_walkthrough.md) | Final class demonstration plan |
 | Application source | [`src/lecture_slide_generator/`](../src/lecture_slide_generator/) | FastAPI, inference, planning, and PowerPoint rendering |
 | Automated tests | [`tests/`](../tests/) | Regression and contract tests |
 | Common runtime requirements | [`deploy/requirements.runtime.txt`](../deploy/requirements.runtime.txt) | Application dependencies |

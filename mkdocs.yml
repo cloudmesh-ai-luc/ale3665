@@ -1,4 +1,6 @@
-site_name: ale3665 Documentation
+site_name: AI-Powered Lecture Slide Generator
+site_description: Source-Grounded Educational Presentation Generation with Open-Weight LLMs and Multicloud Deployment
+site_author: Alessandra Vellucci Solari
 theme:
   name: material
   palette:
