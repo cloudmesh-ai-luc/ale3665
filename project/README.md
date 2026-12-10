@@ -9,7 +9,7 @@
 
 | Document | Purpose |
 |---|---|
-| [Original project proposal](project.md) | Original scope, objectives, and planned evaluation. Preserved unchanged. |
+| [Original project proposal](midterm.md) | Original scope, objectives, and planned evaluation. Preserved unchanged. |
 | [Final implementation and evaluation report](final_implementation_report.md) | Delivered architecture, verified features, security model, limitations, and four-provider results. |
 | [10-minute technical walkthrough](demo_walkthrough.md) | Live-demo script, architecture/code review, contingency plan, and anticipated questions. |
 
