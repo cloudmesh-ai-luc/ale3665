@@ -13,6 +13,10 @@ def generate_presentation(
 ) -> BytesIO:
     """Generate a lecture presentation using structured AI content."""
 
+    import os
+    if os.getenv("LECTURE_DESIGN", "classic").lower() == "v08":
+        from .presentation_v08 import generate_presentation_v08
+        return generate_presentation_v08(topic, skill_level, slide_count, content)
     if content is None:
         raise ValueError("AI-generated lecture content is required.")
 

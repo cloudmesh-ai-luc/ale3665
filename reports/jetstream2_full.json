@@ -1,0 +1,34 @@
+{
+  "provider": "jetstream2",
+  "url": "http://127.0.0.1:8001",
+  "checked_at_utc": "2026-12-10T04:13:47.704271+00:00",
+  "checks": {
+    "/health": {
+      "status": 200,
+      "seconds": 0.047,
+      "bytes": 20,
+      "ok": true
+    },
+    "/lecture-workspace": {
+      "status": 200,
+      "seconds": 0.099,
+      "bytes": 16368,
+      "ok": true
+    },
+    "outline": {
+      "status": 200,
+      "seconds": 50.372,
+      "ok": true,
+      "slides": 12,
+      "sources": 3
+    },
+    "export": {
+      "status": 200,
+      "seconds": 0.208,
+      "pptx_bytes": 48195,
+      "slides": 12,
+      "ok": true
+    }
+  },
+  "success": true
+}

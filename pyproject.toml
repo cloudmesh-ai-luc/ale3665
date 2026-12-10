@@ -12,3 +12,6 @@ dependencies = [
     "mkdocs",
     "mkdocs-material",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
