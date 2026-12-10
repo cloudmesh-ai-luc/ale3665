@@ -18,7 +18,7 @@
 | **Project outcome** | Four of four infrastructure environments passed the complete PDF-to-PowerPoint smoke test |
 | **Original midterm deliverable** | [midterm.md](https://github.com/cloudmesh-ai-luc/ale3665/blob/main/project/midterm.md) |
 
-> **Verified outcome.** The implemented application accepts text-based lecture PDFs, extracts source-associated teaching units, assembles an instructor-reviewable outline, and exports an editable PowerPoint file. The same application was successfully exercised on **Multipass, Jetstream2 (OpenStack), AWS EC2, and Google Compute Engine**. Each full smoke test processed **three PDFs**, generated an **Advanced-level, 12-slide outline**, confirmed that **all three sources were represented**, and exported a **12-slide PowerPoint**. The regression suite reported **46 passing tests**. **Qwen2.5:7B ran on a Windows Ollama host**, accessed by the VMs through SSH tunnels; this work verifies application portability, not independent cloud-based LLM hosting.
+> **Project outcome.** This work delivers a source-aware, instructor-reviewable PDF-to-PowerPoint application and demonstrates functional portability across four VM environments. Its application layer runs on the VMs while Qwen2.5:7B inference is served separately through a Windows-hosted Ollama endpoint. The evaluation and supporting evidence are discussed in Section 9 and documented in Appendix A.
 
 ---
 
@@ -28,7 +28,7 @@ Preparing lecture presentations from technical reading materials is a demanding 
 
 The system provides a browser interface and REST API implemented with **FastAPI**. It extracts page-level text from PDFs using **PyMuPDF**, requests structured teaching-unit candidates from **Qwen2.5:7B through Ollama**, verifies evidence excerpts against the source text, and applies rule-guided filtering, source balancing, instructional sequencing, and conservative enrichment. The instructor can review the proposed outline before an editable presentation is constructed using **python-pptx**. The application also supports a separate topic-driven generation endpoint.
 
-The project evaluates functional portability across four infrastructure targets: local **Multipass**, **Jetstream2 OpenStack**, **Amazon EC2**, and **Google Compute Engine**. All four passed the same provider-neutral end-to-end checks, producing 12-slide exports from three input PDFs. Observed outline times were **53.523 s**, **50.372 s**, **56.755 s**, and **52.666 s**, respectively. These are single-run functional observations, not statistically controlled cloud-performance benchmarks, because inference was served from a common Windows machine. The implementation integrates **AI, cloud architecture, secure connectivity, version control, and automated validation** into a working educational software prototype.
+The project evaluates application portability across a local Multipass VM, Jetstream2 OpenStack, Amazon EC2, and Google Compute Engine. The same source-grounded request passed the end-to-end validation procedure on all four environments, including source-coverage and PowerPoint-export checks. The findings establish feasibility for the tested workload, not controlled cross-provider performance superiority or independent cloud-hosted model inference. Detailed per-provider timings, status codes, and other verification measurements appear in Appendix A. This implementation integrates AI, cloud architecture, secure networking, and automated software verification.
 
 **Keywords:** educational AI; lecture synthesis; source grounding; instructional design; Qwen2.5; Ollama; FastAPI; PyMuPDF; python-pptx; OpenStack; Multipass; AWS; Google Cloud; DevOps.
 
@@ -440,39 +440,24 @@ A separately generated 12-slide local deck was also inspected with `tools/audit_
 
 ## 9. Experimental Results
 
-### 9.1 Full four-provider test results
+### 9.1 End-to-end functional findings
 
-The values below are transcribed from the committed provider reports, collected on **December 10, 2026 UTC** (the evening of December 9 in Chicago).
+All four deployments completed the same three-PDF, Advanced-audience, 12-slide
+workflow successfully. Each provider returned successful health, workspace,
+outline-generation, and export responses. The exported PowerPoint files retained
+the requested slide count, and all three documents were represented in the outline.
+These observations demonstrate functional portability for the tested configuration.
+The per-provider status codes, slide counts, file sizes, and timing measurements
+are reported in **Appendix A** and retained in the original JSON evidence files.
 
-| Provider | Health | Workspace | Outline HTTP | Outline time (s) | Export HTTP | Export time (s) | Slides | Sources | PPTX bytes | Result |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Multipass** | 200 | 200 | 200 | **53.523** | 200 | **0.077** | 12 | 3 | 48,290 | **PASS** |
-| **Jetstream2** | 200 | 200 | 200 | **50.372** | 200 | **0.208** | 12 | 3 | 48,195 | **PASS** |
-| **AWS EC2** | 200 | 200 | 200 | **56.755** | 200 | **0.244** | 12 | 3 | 48,296 | **PASS** |
-| **Google Cloud** | 200 | 200 | 200 | **52.666** | 200 | **0.520** | 12 | 3 | 48,290 | **PASS** |
+### 9.2 Runtime characteristics
 
-**Primary evidence:**
-
-- [`reports/multipass_full.json`](https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/multipass_full.json)
-- [`reports/jetstream2_full.json`](https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/jetstream2_full.json)
-- [`reports/aws_full.json`](https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/aws_full.json)
-- [`reports/google-cloud_full.json`](https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/google-cloud_full.json)
-
-### 9.2 Aggregate descriptive observations
-
-| Metric | Recorded value |
-|---|---:|
-| Successful full provider tests | **4/4** |
-| Slides exported per test | **12** |
-| PDF sources represented per test | **3** |
-| Mean observed outline duration | **53.329 s** |
-| Shortest observed outline duration | **50.372 s** |
-| Longest observed outline duration | **56.755 s** |
-| Outline-duration range | **6.383 s** |
-| Observed export duration range | **0.077–0.520 s** |
-| Local regression test result | **46 passed** |
-
-The relatively short export stage is consistent with a deterministic rendering operation after the longer inference-and-planning stage. However, the times are **single observed runs**, not latency distributions or benchmark repetitions.
+Outline generation took approximately 50–57 seconds in these single observed
+runs; deterministic PowerPoint export completed in less than one second for each.
+Those differences are descriptive rather than comparative benchmarks because
+all four applications depended on a common, externally hosted Windows Ollama
+inference service. **Appendix A** provides the exact measurements and aggregate
+verification totals.
 
 ### 9.3 Interpretation and threats to validity
 
@@ -631,7 +616,47 @@ Taken together, the implementation and evidence provide a concrete demonstration
 
 ---
 
-## 15. Deliverables and Evidence Index
+## Appendix A. Detailed Verification Results
+
+The tables below contain the supporting measurements for the findings described in Section 9. They are based on one recorded full run per provider and should not be treated as controlled latency comparisons.
+
+### A.1 Per-provider end-to-end verification
+
+The values below are transcribed from the committed provider reports, collected on **December 10, 2026 UTC** (the evening of December 9 in Chicago).
+
+| Provider | Health | Workspace | Outline HTTP | Outline time (s) | Export HTTP | Export time (s) | Slides | Sources | PPTX bytes | Result |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Multipass** | 200 | 200 | 200 | **53.523** | 200 | **0.077** | 12 | 3 | 48,290 | **PASS** |
+| **Jetstream2** | 200 | 200 | 200 | **50.372** | 200 | **0.208** | 12 | 3 | 48,195 | **PASS** |
+| **AWS EC2** | 200 | 200 | 200 | **56.755** | 200 | **0.244** | 12 | 3 | 48,296 | **PASS** |
+| **Google Cloud** | 200 | 200 | 200 | **52.666** | 200 | **0.520** | 12 | 3 | 48,290 | **PASS** |
+
+**Primary evidence:**
+
+- [`reports/multipass_full.json`](https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/multipass_full.json)
+- [`reports/jetstream2_full.json`](https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/jetstream2_full.json)
+- [`reports/aws_full.json`](https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/aws_full.json)
+- [`reports/google-cloud_full.json`](https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/google-cloud_full.json)
+
+### A.2 Aggregate verification summary
+
+| Metric | Recorded value |
+|---|---:|
+| Successful full provider tests | **4/4** |
+| Slides exported per test | **12** |
+| PDF sources represented per test | **3** |
+| Mean observed outline duration | **53.329 s** |
+| Shortest observed outline duration | **50.372 s** |
+| Longest observed outline duration | **56.755 s** |
+| Outline-duration range | **6.383 s** |
+| Observed export duration range | **0.077–0.520 s** |
+| Local regression test result | **46 passed** |
+
+The relatively short export stage is consistent with a deterministic rendering operation after the longer inference-and-planning stage. However, the times are **single observed runs**, not latency distributions or benchmark repetitions.
+
+---
+
+## Appendix B. Deliverables and Evidence Index
 
 | Artifact | Repository path | Purpose |
 |---|---|---|
