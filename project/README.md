@@ -3,7 +3,7 @@
 **Course:** Cloud Computing, DevOps, and AI  
 **Instructor:** Professor Gregor von Laszewski  
 **Repository:** [`cloudmesh-ai-luc/ale3665`](https://github.com/cloudmesh-ai-luc/ale3665)  
-**Implementation branch:** `feature/lecture-quality-v08`
+**Submission branch:** `main`
 
 ## Project documents
 
@@ -11,7 +11,6 @@
 |---|---|
 | [Original project proposal](midterm.md) | Original scope, objectives, and planned evaluation. Preserved unchanged. |
 | [Final implementation and evaluation report](final_implementation_report.md) | Delivered architecture, verified features, security model, limitations, and four-provider results. |
-| [10-minute technical walkthrough](demo_walkthrough.md) | Live-demo script, architecture/code review, contingency plan, and anticipated questions. |
 
 ## Delivered application
 

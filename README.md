@@ -11,7 +11,6 @@ from three source PDFs using Qwen2.5:7B via Windows-hosted Ollama.
 - [Original project proposal](project/project.md)
 - [Final project documentation](project/README.md)
 - [Final implementation and evaluation report](project/final_implementation_report.md)
-- [10-minute technical demonstration](project/demo_walkthrough.md)
 - [Four-provider verification results](deploy/PROVIDER_STATUS.md)
 
 **Validation:** 46 automated regression tests passed.
