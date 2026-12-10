@@ -12,31 +12,54 @@ import re
 from .educational_sequencer import sequence_slides
 
 log = logging.getLogger(__name__)
-STAGES = ('foundations', 'core_concepts', 'methods', 'evaluation',
-          'failure_modes', 'applications', 'deployment', 'responsible_use', 'synthesis')
+STAGES = ('foundations', 'core_concepts', 'methods', 'failure_modes',
+          'evaluation', 'applications', 'deployment', 'responsible_use', 'synthesis')
 RANK = {stage: i for i, stage in enumerate(STAGES)}
 
 
-def fallback_stage(slide: dict) -> str:
-    """Coarse topic-neutral fallback; Qwen stage classification is preferred."""
-    title = slide['title'].lower()
+def forced_stage(slide: dict) -> str | None:
+    """Conservative stage overrides for unambiguous title vocabulary.
+
+    The LLM can handle ambiguous titles, but must not place unmistakable
+    deployment/incident-response topics in the foundations section.
+    """
+    title = slide['title'].casefold()
     if re.search(r'\b(definition|introduction|foundations|overview|background)\b', title):
         return 'foundations'
-    if re.search(r'\b(overfitting|leakage|error analysis|failure modes|failure mode)\b', title):
+    if re.search(r'\b(overfitting|leakage|error analysis|failure modes?)\b', title):
         return 'failure_modes'
-    if re.search(r'\b(ethic|bias|fairness|privacy|transparency|explainability|oversight|responsib|governance|human review)\w*', title):
-        return 'responsible_use'
-    if re.search(r'\b(monitor|deploy|rollback|incident|production)\w*', title):
-        return 'deployment'
-    if re.search(r'\b(precision|recall|metric|evaluation|evaluate|validation|testing|performance)\w*', title):
-        return 'evaluation'
-    if re.search(r'\b(training|workflow|process|pipeline|algorithm|procedure|method)\w*', title):
+    if re.search(r'\b(train|training|validation|testing|workflow|pipeline|algorithm|methods?)\b', title):
         return 'methods'
-    if re.search(r'\b(case study|application|use case|example|triage)\b', title):
+    if re.search(r'\b(precision|recall|metric|evaluation|evaluate|performance calculation)\w*', title):
+        return 'evaluation'
+    if re.search(r'\b(incident|responding|rollback|recover|remediation|monitor|deployment monitoring|production issues)\w*', title):
+        return 'deployment'
+    if re.search(r'\b(bias|fairness|privacy|transparen|explainab|oversight|ethical|ethics|governance|responsib|human review)\w*', title):
+        return 'responsible_use'
+    if re.search(r'\b(case study|application|use case|worked example|triage)\b', title):
         return 'applications'
     if re.search(r'\b(summary|conclusion|takeaways|discussion|recap)\b', title):
         return 'synthesis'
-    return 'core_concepts'
+    return None
+
+
+def fallback_stage(slide: dict) -> str:
+    """Use a subject-neutral default when Qwen is unavailable."""
+    return forced_stage(slide) or 'core_concepts'
+
+
+def intrastage_priority(slide: dict) -> int:
+    """Break ties only when the teaching order is especially clear."""
+    title = slide['title'].casefold()
+    if re.search(r'\b(types of|categories|approaches|introduction|overview)\b', title):
+        return -2
+    if re.search(r'\b(monitor|monitoring|observability)\w*', title):
+        return -1
+    if re.search(r'\b(incident|responding|rollback|recovery)\w*', title):
+        return 2
+    if re.search(r'\b(case study|worked example)\b', title):
+        return 2
+    return 0
 
 
 def order_slides_v08(slides: list[dict], caller=None) -> list[dict]:
@@ -77,15 +100,11 @@ def order_slides_v08(slides: list[dict], caller=None) -> list[dict]:
                 isinstance(v, str) and v in RANK for v in classification.values()
             ):
                 stages.update(classification)
-                # Safeguard unmistakable definitions and failure modes when
-                # the model proposes a contradictory coarse stage.
+                # Never let the model reclassify unmistakable stage anchors.
                 for slide in slides[1:]:
-                    name = slide['title']
-                    heuristic = fallback_stage(slide)
-                    if heuristic == 'foundations':
-                        stages[name] = 'foundations'
-                    elif heuristic == 'failure_modes' and RANK[stages[name]] < RANK['failure_modes']:
-                        stages[name] = 'failure_modes'
+                    forced = forced_stage(slide)
+                    if forced is not None:
+                        stages[slide['title']] = forced
             order = response.get('order')
             if isinstance(order, list) and len(order) == len(titles) and all(isinstance(x,str) for x in order) and len(set(order)) == len(titles) and set(order) == set(titles):
                 suggested_order = order
@@ -101,7 +120,9 @@ def order_slides_v08(slides: list[dict], caller=None) -> list[dict]:
 
     by_title = {slide['title']: slide for slide in slides[1:]}
     positions = {name: index for index, name in enumerate(suggested_order)}
-    preferred = sorted(titles, key=lambda name: (RANK[stages[name]], positions[name]))
+    preferred = sorted(titles, key=lambda name: (RANK[stages[name]],
+                                                intrastage_priority(by_title[name]),
+                                                positions[name]))
     preferred_slides = [slides[0]] + [by_title[name] for name in preferred]
     try:
         return sequence_slides(preferred_slides, prerequisites)

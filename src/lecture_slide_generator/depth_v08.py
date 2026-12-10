@@ -40,6 +40,10 @@ def enrich_selected_units(units: list[TeachingUnit], documents: list[dict],
         sentences = [clean(s) for s in re.split(r'(?<=[.!?])\s+', context) if clean(s)]
         # The existing educational claim and its objective define relatedness.
         anchor = terms(unit.title+' '+unit.objective+' '+' '.join(unit.points))
+        # Require an explicit anchor from the *topic title* as well as broad
+        # contextual overlap. This prevents unrelated nearby sections, e.g.
+        # underfitting, from being added to a data-leakage slide.
+        title_terms = terms(unit.title)
         ranked = []
         for i, sentence in enumerate(sentences):
             if not 35 <= len(sentence) <= 260:
@@ -50,6 +54,8 @@ def enrich_selected_units(units: list[TeachingUnit], documents: list[dict],
             if is_presentation_instruction(test_unit):
                 continue
             sentence_terms = terms(sentence)
+            if title_terms and not (title_terms & sentence_terms):
+                continue
             score = jaccard(anchor, sentence_terms)
             if len(anchor & sentence_terms) < 2 or score < .16:
                 continue

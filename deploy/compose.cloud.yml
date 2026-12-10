@@ -1,0 +1,26 @@
+# Portable VM runtime for Multipass, Jetstream2, AWS EC2, and Google Compute Engine.
+# App port binds only to loopback. Access with SSH port forwarding.
+# Ollama is *not* exposed on the public network.
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    environment:
+      LECTURE_PLANNER: v07
+      LECTURE_QUALITY: v08
+      LECTURE_DESIGN: v08
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: qwen2.5:7b
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - ollama
+    restart: unless-stopped
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+volumes:
+  ollama_models:

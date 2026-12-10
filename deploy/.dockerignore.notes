@@ -1,0 +1,9 @@
+When building, add the following patterns to your repository root `.dockerignore` if they are not already present:
+.git
+.venv
+__pycache__
+*.pyc
+*.pdf
+*.pptx
+.env
+reports

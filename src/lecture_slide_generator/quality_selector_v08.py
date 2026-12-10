@@ -9,6 +9,7 @@ from collections import Counter
 from difflib import SequenceMatcher
 
 from .planner_v07 import TeachingUnit, InsufficientContentError, deduplicate_units, normalize
+from .sequencing_v08 import fallback_stage
 
 STOP = frozenset('the a an and or in on of for to with by from as is are how what why it its this that ai systems system model models learning concept concepts understanding explain describe'.split())
 
@@ -47,6 +48,16 @@ def too_similar(a: TeachingUnit, b: TeachingUnit) -> bool:
         return True
     # Identical ideas with slightly altered wording and overlapping evidence.
     if SequenceMatcher(None, normalize(a.title), normalize(b.title)).ratio() >= .90 and jaccard(a_body, b_body) >= .65:
+        return True
+    # Avoid spending two short lecture slides on nearly identical deployment
+    # monitoring concepts. Apply only when both are explicitly about monitoring
+    # and mention the same performance dimension; do not merge arbitrary
+    # monitoring topics with different substantive content.
+    a_name, b_name = normalize(a.title), normalize(b.title)
+    if ('monitor' in a_name and 'monitor' in b_name
+            and 'performance' in (a_name + ' ' + ' '.join(a.points)).lower()
+            and 'performance' in (b_name + ' ' + ' '.join(b.points)).lower()
+            and min(len(a.points), len(b.points)) <= 2):
         return True
     return False
 
@@ -91,7 +102,14 @@ def select_teaching_units(units: list[TeachingUnit], source_ids: list[str],
             relative = max((jaccard(terms(unit.title+' '+unit.objective),
                                     terms(other.title+' '+other.objective))
                             for other in selected), default=0)
-            return quality_score(unit) - 2.5 * relative - .8 * counts[unit.source_id]
+            stage = fallback_stage({'title': unit.title})
+            chosen_stages = {fallback_stage({'title': other.title}) for other in selected}
+            # Prefer broad foundations, then reserve variety across stages.
+            # Never fabricate a missing concept to satisfy these preferences.
+            stage_bonus = 2.4 if stage == 'foundations' else 1.2 if stage == 'core_concepts' else 0
+            stage_diversity = 1.6 if stage not in chosen_stages else 0
+            return (quality_score(unit) + stage_bonus + stage_diversity
+                    - 2.5 * relative - .8 * counts[unit.source_id])
         return max(pool, key=score)
 
     def accept(unit: TeachingUnit):
