@@ -8,7 +8,7 @@
 |---|---|
 | **Author** | Alessandra Vellucci Solari |
 | **Course** | Cloud Computing, AI & DevOps |
-11 | | **Instructor** | Gregor von Laszewski |
+| **Instructor** | Gregor von Laszewski |
 | **Project type** | Individual applied AI and software engineering project |
 | **Repository** | [cloudmesh-ai-luc/ale3665](https://github.com/cloudmesh-ai-luc/ale3665) |
 | **Final application configuration** | Lecture planner v0.7; quality, sequencing, and design v0.8 |
