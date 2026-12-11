@@ -127,6 +127,7 @@ def create_outline_v07(
                     "text": passage,
                 }
 
+                print(f"[lecture] Source {source_id}, section {sections}, page/section {page['page']}: Qwen analysis", flush=True)
                 found, skipped = units_from_chunk(chunk)
                 units.extend(found)
                 rejected += skipped
@@ -151,6 +152,9 @@ def create_outline_v07(
     result = plan_slides(selected_units, title, count)
     if os.getenv("LECTURE_QUALITY", "v07").lower() == "v08":
         result["slides"] = order_slides_v08(result["slides"], caller=ask_qwen)
+        # Conservative final dependency checks and redundant-summary removal.
+        from .lecture_quality_finish import finalize_lecture_slides
+        result["slides"] = finalize_lecture_slides(result["slides"])
     else:
         result["slides"] = order_lecture_slides(result["slides"])
     

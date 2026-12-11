@@ -693,4 +693,14 @@ The relatively short export stage is consistent with a deterministic rendering o
 
 ---
 
+## Appendix C. Course-Lecture Demo and Mixed-Format Extension
+
+The repository includes a [reproducible course-lecture demonstration](https://github.com/cloudmesh-ai-luc/ale3665/blob/main/demo/README.md) using Professor Gregor von Laszewski's original [Introduction to Cloud Computing Markdown lecture](https://github.com/cloudmesh-ai/cloudmesh-ai-lecture/blob/main/docs/section/cloud/fundamentals/introduction.md). The example explains how to upload the original lecture, generate an instructor-reviewable outline, and export a PowerPoint with section-level attribution. The demo is also linked from the [published Demo page](https://cloudmesh-ai-luc.github.io/ale3665/demo/).
+
+A subsequent input-handling extension accepts text-based PDFs and UTF-8 Markdown (`.md`, `.markdown`) in the same staged upload, with an upper bound of **50 MiB per file and 100 MiB combined**. These are byte-size caps, not promises about maximum pages, extracted characters, Qwen inference workload, or cloud-memory capacity. Existing source IDs and the outline/export data contract are preserved; for Markdown, numeric locations refer to sequential text **sections**, not physical pages.
+
+**Verification boundary:** The four-cloud measurements, 46 earlier passing tests, and all quantitative results elsewhere in this report describe the original three-PDF workflow. The new Markdown and larger-upload enhancement requires its own regression checks and live Ollama test before its functionality can be claimed as independently validated on all four providers.
+
+---
+
 *This document is the final technical account of the implemented and tested project. Numerical deployment claims are supported by committed JSON evidence. Unverified proposal goals and prospective enhancements are explicitly identified as limitations or future work.*

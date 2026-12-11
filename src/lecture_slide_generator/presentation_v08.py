@@ -77,7 +77,7 @@ def render_title(prs, topic: str, level: str):
     textbox(slide, topic, .8, 2.0, 11.7, 2.1, sz, True, WHITE)
     textbox(slide, f'Audience: {level.title()}    •    {date.today().isoformat()}',
             .8, 5.45, 11.5, .55, 17, False, RGBColor(206, 220, 234))
-    textbox(slide, 'Source-aware lecture • Instructor-reviewed outline',
+    textbox(slide, 'Source-aware AI-generated lecture',
             .8, 6.22, 11.5, .4, 12, False, RGBColor(161, 181, 200))
 
 

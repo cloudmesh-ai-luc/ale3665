@@ -24,7 +24,18 @@ def forced_stage(slide: dict) -> str | None:
     deployment/incident-response topics in the foundations section.
     """
     title = slide['title'].casefold()
-    if re.search(r'\b(definition|introduction|foundations|overview|background)\b', title):
+    # A specialized overview (e.g., storage services) is not a foundation.
+    if re.search(r'\b(iaas|paas|saas|storage|service models?)\b', title):
+        return 'core_concepts'
+    if re.search(r'\b(history|evolution|origins|timeline|definition|introduction|foundations|background)\b', title):
+        return 'foundations'
+    if re.search(r'\b(opex|capex|operational expenditure|capital expenditure)\b', title):
+        return 'foundations'
+    if re.search(r'\b(iaas|paas|saas|storage|service models?)\b', title):
+        return 'core_concepts'
+    if re.search(r'\b(iam|identity and access management)\b', title):
+        return 'methods'
+    if re.search(r'\boverview\b', title):
         return 'foundations'
     if re.search(r'\b(overfitting|leakage|error analysis|failure modes?)\b', title):
         return 'failure_modes'
@@ -51,6 +62,19 @@ def fallback_stage(slide: dict) -> str:
 def intrastage_priority(slide: dict) -> int:
     """Break ties only when the teaching order is especially clear."""
     title = slide['title'].casefold()
+    # Explain service models before comparing them; keep model-neutral.
+    if re.search(r'\b(comparison|compare|versus|vs\.?)\b', title):
+        return 1
+    if re.search(r'\b(iaas|paas|saas)\b', title):
+        return -2
+    if re.search(r'\b(history|evolution|origins|timeline)\b', title):
+        return -3
+    if re.search(r'\b(comparison|versus|vs\.?|service models?)\b', title):
+        return -2
+    if re.search(r'\b(iaas|paas|saas)\b', title):
+        return -1
+    if re.search(r'\b(storage|networking|load balancer)\b', title):
+        return 2
     if re.search(r'\b(types of|categories|approaches|introduction|overview)\b', title):
         return -2
     if re.search(r'\b(monitor|monitoring|observability)\w*', title):
@@ -125,7 +149,16 @@ def order_slides_v08(slides: list[dict], caller=None) -> list[dict]:
                                                 positions[name]))
     preferred_slides = [slides[0]] + [by_title[name] for name in preferred]
     try:
-        return sequence_slides(preferred_slides, prerequisites)
+        arranged = sequence_slides(preferred_slides, prerequisites)
     except ValueError as exc:
         log.warning('Invalid model prerequisites (%s); using stage-only order.', exc)
-        return sequence_slides(preferred_slides, {})
+        arranged = sequence_slides(preferred_slides, {})
+    # Even a valid-looking model ordering must never move a core concept
+    # before a foundational topic. Keep any valid within-stage dependencies.
+    content = arranged[1:]
+    if any(RANK[stages[a['title']]] > RANK[stages[b['title']]]
+           for a, b in zip(content, content[1:])):
+        log.warning('Correcting model-proposed stage regression in lecture order.')
+        content = sorted(content, key=lambda slide: RANK[stages[slide['title']]])
+        arranged = sequence_slides([arranged[0]] + content, {})
+    return arranged

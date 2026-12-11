@@ -16,12 +16,12 @@ label{color:#18304c}.status{color:#285180}.panel{scroll-margin-top:20px}
 </style>
 </head>
 <body>
-<header><h1>AI-Powered Lecture Slide Generator</h1><p>Create from a topic or combine lecture PDFs into an editable PowerPoint</p></header>
+<header><h1>AI-Powered Lecture Slide Generator</h1><p>Create from a topic or combine lecture PDFs and Markdown files into an editable PowerPoint</p></header>
 <main>
 <p class="muted">Self-hosted Qwen · Ubuntu WSL2 development · Editable PowerPoint export</p>
 <div class="mode-tabs" role="tablist" aria-label="Choose generation method">
   <button type="button" class="mode-tab active" id="topic-tab" role="tab" aria-selected="true" aria-controls="topic-section">Generate from Topic</button>
-  <button type="button" class="mode-tab" id="pdf-tab" role="tab" aria-selected="false" aria-controls="pdf-section">Generate from PDFs</button>
+  <button type="button" class="mode-tab" id="pdf-tab" role="tab" aria-selected="false" aria-controls="pdf-section">Generate from Documents</button>
 </div>
 <section class="panel" id="topic-section" role="tabpanel" aria-labelledby="topic-tab">
 <h2>Create a presentation from a topic</h2>
@@ -30,7 +30,7 @@ label{color:#18304c}.status{color:#285180}.panel{scroll-margin-top:20px}
 <label for="topic-input">Lecture topic</label><input id="topic-input" minlength="3" maxlength="200" placeholder="Introduction to Artificial Intelligence" required>
 <div class="grid"><div><label for="topic-level">Audience</label><select id="topic-level"><option>beginner</option><option selected>intermediate</option><option>advanced</option></select></div>
 <div><label for="topic-count">Total slides (including title)</label><input type="number" id="topic-count" value="8" min="2" max="30" required></div></div>
-<p class="muted">Topic generation produces a PowerPoint directly. PDF generation offers an outline review before export.</p>
+<p class="muted">Topic generation produces a PowerPoint directly. Document uploads offer source review before export.</p>
 <button id="topic-submit" type="submit">Generate PowerPoint</button>
 <p id="topic-status" class="status" role="status" aria-live="polite"></p>
 </form>
@@ -39,18 +39,18 @@ label{color:#18304c}.status{color:#285180}.panel{scroll-margin-top:20px}
 <section class="panel">
 <h2>1. Upload lecture materials</h2>
 <form id="upload-form">
-<label for="title">Presentation title</label><input id="title" minlength="3" maxlength="200" value="Foundations of Artificial Intelligence" required>
-<label for="files">Lecture PDFs (up to 20, 10 MB each)</label><input type="file" id="files" accept=".pdf,application/pdf" multiple required>
-<p id="file-feedback" class="muted">Text-based PDFs. Current limits: 300 pages total, 240,000 extracted characters, 65 text sections. No OCR yet.</p>
+<label for="title">Presentation title</label><input id="title" placeholder="Enter a presentation title (e.g., Introduction to Cloud Computing)" minlength="3" maxlength="200" required>
+<label for="files">Lecture PDFs or Markdown (up to 20 files, 50 MiB each)</label><input type="file" id="files" accept=".pdf,.md,.markdown" multiple required>
+<p id="file-feedback" class="muted">PDF or Markdown (UTF-8). Up to 100 MiB combined, 300 PDF pages, 240,000 extracted characters and 65 text sections. No OCR.</p>
 <div class="grid"><div><label for="level">Audience</label><select id="level"><option>beginner</option><option selected>intermediate</option><option>advanced</option></select></div><div><label for="count">Total slides (including title)</label><input type="number" id="count" value="12" min="2" max="60" required></div></div>
 <p class="muted">Large uploads require several Qwen calls; the browser must remain open while processing. Only use materials you have permission to process.</p>
-<button id="analyze" type="submit">Analyze PDFs and build outline</button>
+<button id="analyze" type="submit">Analyze documents and build outline</button>
 <p id="status" class="status" role="status" aria-live="polite"></p>
 </form>
 </section>
 <section id="review" class="panel" hidden>
 <h2>2. Review and edit the teaching sequence</h2>
-<p class="muted">Edit slide titles, adjust slide order, and revise source-backed teaching points. Each source must remain represented. Page references are approximate source-location aids and should be checked.</p>
+<p class="muted">Edit slide titles, adjust slide order, and revise source-backed teaching points. Each source must remain represented. PDF page and Markdown section references are location aids, not verified citations.</p>
 <div id="quality-warnings" role="status" aria-live="polite"></div>
 <div class="row" style="margin:12px 0">
   <button id="refine-outline" type="button" class="secondary">Suggest outline improvements</button>
@@ -121,7 +121,7 @@ function showOutline(){
   const points=document.createElement('textarea');points.rows=4;points.value=item.points.join('\n');points.setAttribute('aria-label',`Teaching points for slide ${index+2}`);
   points.addEventListener('input',()=>item.points=points.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4));
   card.appendChild(points);
-  const pages=Object.entries(item.source_pages||{}).map(([s,p])=>`${s}: pages ${p.join(',') || 'not provided'}`).join(' · ');
+  const pages=Object.entries(item.source_pages||{}).map(([s,p])=>{const filename=plan.sources.find(x=>x.source_id===s)?.filename||'';const label=/\.(md|markdown)$/i.test(filename)?'sections':'pages';return `${s}: ${label} ${p.join(',') || 'not provided'}`;}).join(' · ');
   card.appendChild(safeText('p','source',pages));
   const buttons=safeText('div','row','');
   for(const [label,delta] of [['Move up',-1],['Move down',1]]){
@@ -133,19 +133,21 @@ function showOutline(){
 }
 $('upload-form').addEventListener('submit',async e=>{
  e.preventDefault();const files=[...$('files').files];
- if(files.length<1||files.length>20){$('status').textContent='Choose between 1 and 20 PDFs.';return;}
- if(files.some(f=>f.size>10*1024*1024)){$('status').textContent='A file exceeds 10 MB.';return;}
+ if(files.length<1||files.length>20){$('status').textContent='Choose between 1 and 20 PDF or Markdown files.';return;}
+ if(files.some(f=>! /\.(pdf|md|markdown)$/i.test(f.name))){$('status').textContent='Only .pdf, .md, and .markdown files are supported.';return;}
+ if(files.some(f=>f.size>50*1024*1024)){$('status').textContent='A file exceeds 50 MiB.';return;}
+ if(files.reduce((total,f)=>total+f.size,0)>100*1024*1024){$('status').textContent='Files exceed 100 MiB combined.';return;}
  const count=Number($('count').value);if(count<files.length+1||count>60){$('status').textContent=`Choose between ${files.length+1} and 60 slides.`;return;}
  const body=new FormData();files.forEach(f=>body.append('files',f));body.append('title',$('title').value);body.append('skill_level',$('level').value);body.append('slide_count',String(count));
  $('analyze').disabled=true;$('status').textContent='Analyzing each lecture and planning the presentation. This can take some time for large documents.';
  try{const r=await fetch('/api/lecture/outline',{method:'POST',body});const data=await r.json();if(!r.ok)throw new Error(typeof data.detail==='string'?data.detail:`HTTP ${r.status}`);plan=data;showOutline();$('review').hidden=false;$('status').textContent=`Outline ready: ${data.outline.length} content slides covering ${data.sources.length} PDFs.`;$('review').scrollIntoView({behavior:'smooth'});}
- catch(err){$('status').textContent=`Could not analyze PDFs: ${err.message}`;}
+ catch(err){$('status').textContent=`Could not analyze documents: ${err.message}`;}
  finally{$('analyze').disabled=false;}
 });
 $('reset').addEventListener('click',()=>{plan=null;$('review').hidden=true;});
 $('export').addEventListener('click',async()=>{
  if(!plan)return;const ids=new Set(plan.outline.flatMap(x=>x.source_ids));
- if(plan.sources.some(s=>!ids.has(s.source_id))){$('export-status').textContent='Every uploaded PDF must remain represented.';return;}
+ if(plan.sources.some(s=>!ids.has(s.source_id))){$('export-status').textContent='Every uploaded document must remain represented.';return;}
  if(plan.outline.some(x=>!x.title.trim()||x.points.length<1||x.points.length>4)){$('export-status').textContent='Check slide titles and teaching points.';return;}
  $('export').disabled=true;$('export-status').textContent='Generating the editable PowerPoint from your reviewed outline...';
  try{const r=await fetch('/api/lecture/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(plan)});if(!r.ok){const d=await r.json();throw new Error(typeof d.detail==='string'?d.detail:`HTTP ${r.status}`);}const blob=await r.blob();const match=(r.headers.get('Content-Disposition')||'').match(/filename="([^"]+)"/);const filename=match?match[1]:'Lecture.pptx';const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);$('export-status').textContent=`Downloaded ${filename}`;}

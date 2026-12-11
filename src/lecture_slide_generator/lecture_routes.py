@@ -13,7 +13,7 @@ from starlette.concurrency import run_in_threadpool
 
 from .generator import generate_presentation
 from .lecture_workflow import (
-    MAX_FILES, MAX_FILE_BYTES, MAX_SLIDES, create_outline, produce_content
+    MAX_FILES, MAX_FILE_BYTES, MAX_TOTAL_BYTES, MAX_SLIDES, create_outline, produce_content
 )
 
 logger = logging.getLogger(__name__)
@@ -62,24 +62,29 @@ def workspace():
 
 
 @router.post('/api/lecture/outline')
-async def outline_from_pdfs(
+async def outline_from_documents(
     files: list[UploadFile] = File(...),
     title: str = Form('Combined Lecture'),
     skill_level: str = Form('intermediate'),
     slide_count: int = Form(12),
 ):
     if not 1 <= len(files) <= MAX_FILES:
-        raise HTTPException(422, f'Upload 1–{MAX_FILES} PDFs.')
+        raise HTTPException(422, f'Upload 1–{MAX_FILES} PDF/Markdown documents.')
     if not len(files) + 1 <= slide_count <= MAX_SLIDES:
-        raise HTTPException(422, f'Choose {len(files) + 1}–{MAX_SLIDES} total slides for {len(files)} PDFs.')
+        raise HTTPException(422, f'Choose {len(files) + 1}–{MAX_SLIDES} total slides for {len(files)} documents.')
     docs = []
+    total_size = 0
     for file in files:
         try:
+            # Never read the whole stream into RAM before checking size.
             data = await file.read(MAX_FILE_BYTES + 1)
         finally:
             await file.close()
         if len(data) > MAX_FILE_BYTES:
-            raise HTTPException(413, f'{file.filename}: exceeds 10 MB.')
+            raise HTTPException(413, f'{file.filename}: exceeds 50 MiB per file.')
+        total_size += len(data)
+        if total_size > MAX_TOTAL_BYTES:
+            raise HTTPException(413, 'Uploads exceed 100 MiB combined.')
         docs.append((file.filename or 'lecture.pdf', data))
     try:
         result = await run_in_threadpool(create_outline, docs, title, skill_level, slide_count)
@@ -89,7 +94,6 @@ async def outline_from_pdfs(
     except RuntimeError as exc:
         logger.exception('Qwen analysis failed')
         raise HTTPException(502, 'AI analysis failed. Check the Ollama service and server logs.') from exc
-
 
 @router.post('/api/lecture/export')
 async def export_plan(plan: Plan):
@@ -111,7 +115,9 @@ async def export_plan(plan: Plan):
             for sid in outline_slide.source_ids:
                 pages = outline_slide.source_pages.get(sid, [])
                 p = ','.join(map(str, pages[:5]))
-                references.append(f'{source_map[sid]}' + (f' p.{p}' if p else ''))
+                source_name = source_map[sid]
+                location = 'sec.' if Path(source_name).suffix.lower() in {'.md', '.markdown'} else 'p.'
+                references.append(source_name + (f' {location}{p}' if p else ''))
             box = slide.shapes.add_textbox(Inches(0.5), Inches(7.15), Inches(12.3), Inches(0.24))
             tf = box.text_frame
             tf.text = 'Source material: ' + ' | '.join(references)

@@ -9,7 +9,7 @@
 
 ## Project overview
 
-This individual project develops a browser-accessible application that converts text-based educational PDFs into an instructor-reviewable lecture outline and exports an editable PowerPoint presentation. The implementation combines **FastAPI**, **PyMuPDF**, **Qwen2.5:7B through Ollama**, deterministic instructional-quality controls, and **python-pptx**.
+This individual project develops a browser-accessible application that converts text-based educational PDFs and Markdown files into an instructor-reviewable lecture outline and exports an editable PowerPoint presentation. The implementation combines **FastAPI**, **PyMuPDF**, **Qwen2.5:7B through Ollama**, deterministic instructional-quality controls, and **python-pptx**.
 
 The pipeline emphasizes traceability to uploaded documents, coverage of all sources, duplicate reduction, valid slide counts, meaningful instructional ordering, and educator review before export.
 
@@ -38,7 +38,7 @@ Educator / Web browser
        v
 FastAPI application (Multipass / Jetstream2 / AWS / Google Cloud)
        |
-       +--> PDF text extraction (PyMuPDF)
+       +--> PDF extraction (PyMuPDF) / Markdown text sections
        +--> Source-grounded teaching-unit generation
        |         |
        |         +--> Qwen2.5:7B via SSH tunnel to Windows Ollama
@@ -53,6 +53,7 @@ Editable .pptx with source references
 ## Documentation and implementation
 
 - [**Final project: architecture, methods, evaluation and limitations**](project/project.md)
+- [**Demo: Professor's Cloud Computing lecture**](demo.md)
 - [Source code](https://github.com/cloudmesh-ai-luc/ale3665/tree/main/src/lecture_slide_generator)
 - [Automated test suite](https://github.com/cloudmesh-ai-luc/ale3665/tree/main/tests)
 - [Deployment and verification runbook](https://github.com/cloudmesh-ai-luc/ale3665/blob/main/deploy/MULTICLOUD_RUNBOOK.md)
