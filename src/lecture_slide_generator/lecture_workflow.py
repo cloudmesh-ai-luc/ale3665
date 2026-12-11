@@ -20,12 +20,13 @@ import pymupdf
 from .llm import OLLAMA_MODEL, OLLAMA_URL
 
 from .quality_checks import review_outline
+from .slide_quality import display_text, tidy_points, tidy_outline
+from .lecture_documents import (
+    MAX_FILES, MAX_FILE_BYTES, MAX_TOTAL_BYTES, MAX_PAGES,
+    MAX_CHARACTERS, read_documents,
+)
 
 log = logging.getLogger(__name__)
-MAX_FILES = 20
-MAX_FILE_BYTES = 10 * 1024 * 1024
-MAX_PAGES = 300
-MAX_CHARACTERS = 240_000
 MAX_CHUNKS = 65
 CHUNK_CHARS = 4200
 MAX_SLIDES = 60
@@ -48,41 +49,6 @@ def _model(prompt: str, timeout: int = 300) -> dict:
         raise ValueError('Qwen returned an invalid JSON response.') from exc
     if not isinstance(result, dict):
         raise ValueError('Qwen returned an unexpected response format.')
-    return result
-
-
-def read_documents(documents: list[tuple[str, bytes]]) -> list[dict]:
-    """Read all supplied documents; reject overflow rather than silently trim."""
-    if not 1 <= len(documents) <= MAX_FILES:
-        raise ValueError(f'Upload between 1 and {MAX_FILES} PDFs.')
-    pages_total = chars_total = 0
-    result = []
-    for n, (name, data) in enumerate(documents, 1):
-        name = Path(name).name[:120]
-        if not name.lower().endswith('.pdf') or not data.startswith(b'%PDF-'):
-            raise ValueError(f'{name}: only valid PDF files are supported.')
-        if len(data) > MAX_FILE_BYTES:
-            raise ValueError(f'{name}: exceeds 10 MB.')
-        try:
-            with pymupdf.open(stream=data, filetype='pdf') as pdf:
-                if pdf.needs_pass:
-                    raise ValueError(f'{name}: protected PDF is not supported.')
-                pages_total += len(pdf)
-                if pages_total > MAX_PAGES:
-                    raise ValueError('The upload exceeds 300 pages in total.')
-                pages = []
-                for page_no, page in enumerate(pdf, 1):
-                    content = page.get_text('text', sort=True).strip()
-                    if content:
-                        pages.append({'page': page_no, 'text': content})
-                        chars_total += len(content)
-                        if chars_total > MAX_CHARACTERS:
-                            raise ValueError('The upload exceeds 240,000 extracted characters.')
-        except (pymupdf.FileDataError, pymupdf.EmptyFileError) as exc:
-            raise ValueError(f'{name}: PDF cannot be opened.') from exc
-        if not pages:
-            raise ValueError(f'{name}: no extractable text. Scanned PDFs need OCR.')
-        result.append({'source_id': f'S{n}', 'filename': name, 'pages': pages})
     return result
 
 
@@ -236,7 +202,7 @@ def create_outline(documents: list[tuple[str, bytes]], title: str, level: str, c
 
     if count < len(loaded) + 1:
         raise ValueError(
-            f"{len(loaded)} PDFs require at least "
+            f"{len(loaded)} documents require at least "
             f"{len(loaded) + 1} slides."
         )
 
@@ -244,12 +210,13 @@ def create_outline(documents: list[tuple[str, bytes]], title: str, level: str, c
     if os.getenv("LECTURE_PLANNER", "legacy").lower() == "v07":
         from .lecture_v07_adapter import create_outline_v07
 
-        return create_outline_v07(
+        plan = create_outline_v07(
             loaded,
             title,
             level,
             count,
         )
+        return tidy_outline(plan)
 
     analyses = analyze_documents(loaded)
     outline = plan_outline(analyses, title, level, count)
@@ -259,9 +226,9 @@ def create_outline(documents: list[tuple[str, bytes]], title: str, level: str, c
     quality_warnings.extend(semantic['warnings'])
     if not semantic['warnings']:
         log.info('Semantic review found no obvious duplicate-slide candidates.')
-    return {'title': title.strip(), 'skill_level': level,
+    return tidy_outline({'title': title.strip(), 'skill_level': level,
             'sources': [{'source_id': d['source_id'], 'filename': d['filename']} for d in loaded],
-            'outline': outline, 'quality_warnings': quality_warnings}
+            'outline': outline, 'quality_warnings': quality_warnings})
 
 
 def produce_content(plan: dict) -> dict:
@@ -282,8 +249,8 @@ def produce_content(plan: dict) -> dict:
     }]
 
     for index, slide in enumerate(outline, start=2):
-        title = slide.get("title", "").strip()
-        points = _coerce_points(slide.get("points", []))
+        title = display_text(slide.get("title", ""))
+        points = tidy_points(_coerce_points(slide.get("points", [])))
 
         if not title:
             raise ValueError(

@@ -472,3 +472,17 @@ Cloud VMs and associated IP or disk resources should be monitored
 and stopped or released when no longer needed.
 
 <!-- MULTICLOUD-RESULTS-END -->
+
+## Demo — professor's Cloud Computing Introduction lecture
+
+This repository includes a reproducible **one-lecture Markdown demo** using the original
+[Cloud Computing Introduction](https://cloudmesh-ai.github.io/cloudmesh-ai-lecture/section/cloud/fundamentals/introduction/)
+from Professor Gregor von Laszewski's course. It demonstrates mixed-format-ready staged
+source processing, an instructor-reviewable outline, and editable PowerPoint export.
+
+- [**Demo instructions and verification checklist**](demo/README.md)
+- [Demo page on the project website](https://cloudmesh-ai-luc.github.io/ale3665/demo/)
+- [Download original lecture Markdown](https://github.com/cloudmesh-ai/cloudmesh-ai-lecture/blob/main/docs/section/cloud/fundamentals/introduction.md)
+
+The original four-provider results concern the previously verified PDF-only configuration.
+The new Markdown release should be tested separately before making cross-cloud claims.

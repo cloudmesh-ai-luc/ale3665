@@ -23,4 +23,5 @@ extra_css:
 nav:
   - Home: index.md
   - Project: project/project.md
+  - Demo: demo.md
 

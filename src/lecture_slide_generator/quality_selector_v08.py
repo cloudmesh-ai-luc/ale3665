@@ -93,6 +93,7 @@ def select_teaching_units(units: list[TeachingUnit], source_ids: list[str],
     selected: list[TeachingUnit] = []
     remaining = list(candidates)
     counts = Counter()
+    section_counts = Counter()
 
     def eligible(unit: TeachingUnit) -> bool:
         return not any(too_similar(unit, old) for old in selected)
@@ -108,14 +109,19 @@ def select_teaching_units(units: list[TeachingUnit], source_ids: list[str],
             # Never fabricate a missing concept to satisfy these preferences.
             stage_bonus = 2.4 if stage == 'foundations' else 1.2 if stage == 'core_concepts' else 0
             stage_diversity = 1.6 if stage not in chosen_stages else 0
+            # Distribute slides across distinct source pages / Markdown
+            # sections instead of filling a deck from one local cluster.
+            section_uses = section_counts[(unit.source_id, unit.source_page)]
+            section_diversity = 2.2 if section_uses == 0 else -3.0 * section_uses
             return (quality_score(unit) + stage_bonus + stage_diversity
-                    - 2.5 * relative - .8 * counts[unit.source_id])
+                    + section_diversity - 2.5 * relative - .8 * counts[unit.source_id])
         return max(pool, key=score)
 
     def accept(unit: TeachingUnit):
         remaining.remove(unit)
         selected.append(unit)
         counts[unit.source_id] += 1
+        section_counts[(unit.source_id, unit.source_page)] += 1
 
     for source in source_ids:
         options = [unit for unit in remaining if unit.source_id == source and eligible(unit)]
