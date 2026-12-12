@@ -1,0 +1,3208 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Source-Grounded Educational Presentation Generation with Open-Weight LLMs and Multicloud Deployment">
+      
+      
+        <meta name="author" content="Alessandra Vellucci Solari">
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../../demo/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Project - AI-Powered Lecture Slide Generator</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ai-powered-lecture-slide-generator" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI-Powered Lecture Slide Generator" class="md-header__button md-logo" aria-label="AI-Powered Lecture Slide Generator" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI-Powered Lecture Slide Generator
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Project
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Project
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../demo/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Demo
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI-Powered Lecture Slide Generator" class="md-nav__button md-logo" aria-label="AI-Powered Lecture Slide Generator" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AI-Powered Lecture Slide Generator
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#source-grounded-educational-content-generation-with-open-weight-llms-and-multicloud-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source-Grounded Educational Content Generation with Open-Weight LLMs and Multicloud Deployment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#abstract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Abstract
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introduction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Introduction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-problem-and-motivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Problem and motivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-guiding-engineering-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Guiding engineering question
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-project-goals-and-evaluated-outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Project goals and evaluated outcomes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-functional-scope-and-user-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Functional Scope and User Workflow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Functional Scope and User Workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-main-demonstrated-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Main demonstrated workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-input-and-output-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Input and output boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-intended-user-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Intended user value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. System Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. System Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-architectural-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Architectural approach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-end-to-end-processing-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 End-to-end processing diagram
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-technology-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Technology stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-principal-source-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Principal source modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ai-pipeline-and-algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. AI Pipeline and Algorithms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. AI Pipeline and Algorithms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-source-ingestion-and-traceability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Source ingestion and traceability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-structured-teaching-unit-representation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Structured teaching-unit representation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-grounding-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Grounding checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-candidate-filtering-deduplication-and-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Candidate filtering, deduplication and selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-conservative-source-based-depth-enrichment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Conservative source-based depth enrichment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-pedagogical-ordering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Pedagogical ordering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-instructor-approval-and-advisory-refinement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Instructor approval and advisory refinement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#48-powerpoint-composition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 PowerPoint composition
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-api-design-and-data-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. API Design and Data Contracts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. API Design and Data Contracts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-api-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 API endpoints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-outline-data-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Outline data model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-error-handling-and-contract-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Error handling and contract integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-open-weight-model-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Open-Weight Model Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Open-Weight Model Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-model-and-inference-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Model and inference interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-why-inference-was-separated-from-the-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Why inference was separated from the application
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-multicloud-infrastructure-and-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Multicloud Infrastructure and Deployment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Multicloud Infrastructure and Deployment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-infrastructure-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Infrastructure profiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-actual-deployment-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Actual deployment approach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-cloudmesh-ai-vm-versus-lecture-application-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Cloudmesh AI VM versus lecture-application testing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-security-measures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Security measures
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-verification-methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Verification Methodology
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Verification Methodology">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-end-to-end-test-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 End-to-end test protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-automated-regression-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Automated regression tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-experimental-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Experimental Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Experimental Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-end-to-end-functional-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 End-to-end functional findings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-runtime-characteristics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Runtime characteristics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-interpretation-and-threats-to-validity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Interpretation and threats to validity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-comparison-with-original-midterm-ambitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Comparison with original midterm ambitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-devops-reproducibility-and-maintainability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. DevOps, Reproducibility, and Maintainability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. DevOps, Reproducibility, and Maintainability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-version-control-and-traceable-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Version control and traceable evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-shared-configuration-and-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Shared configuration and dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-maintainability-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Maintainability decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104-operational-cost-and-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4 Operational cost and cleanup
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-reproducing-the-verified-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Reproducing the Verified Workflow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Reproducing the Verified Workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-local-application-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Local application startup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-repeating-the-full-smoke-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Repeating the full smoke test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-presentation-structure-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 Presentation structure audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-design-trade-offs-and-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Design Trade-offs and Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-future-development-and-research-directions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Future Development and Research Directions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Future Development and Research Directions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-rigorous-educational-content-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.1 Rigorous educational-content evaluation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-independent-model-hosting-and-service-resilience" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.2 Independent model hosting and service resilience
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133-controlled-performance-and-cost-benchmarking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.3 Controlled performance and cost benchmarking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#134-document-understanding-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.4 Document understanding improvements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#135-production-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.5 Production architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-detailed-verification-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix A. Detailed Verification Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix A. Detailed Verification Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a1-per-provider-end-to-end-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.1 Per-provider end-to-end verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a2-aggregate-verification-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.2 Aggregate verification summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-b-deliverables-and-evidence-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix B. Deliverables and Evidence Index
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix B. Deliverables and Evidence Index">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#technical-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technical references
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-c-course-lecture-demo-and-mixed-format-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix C. Course-Lecture Demo and Mixed-Format Extension
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#source-grounded-educational-content-generation-with-open-weight-llms-and-multicloud-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source-Grounded Educational Content Generation with Open-Weight LLMs and Multicloud Deployment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#abstract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Abstract
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introduction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Introduction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-problem-and-motivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Problem and motivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-guiding-engineering-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Guiding engineering question
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-project-goals-and-evaluated-outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Project goals and evaluated outcomes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-functional-scope-and-user-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Functional Scope and User Workflow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Functional Scope and User Workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-main-demonstrated-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Main demonstrated workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-input-and-output-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Input and output boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-intended-user-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Intended user value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. System Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. System Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-architectural-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Architectural approach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-end-to-end-processing-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 End-to-end processing diagram
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-technology-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Technology stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-principal-source-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Principal source modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ai-pipeline-and-algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. AI Pipeline and Algorithms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. AI Pipeline and Algorithms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-source-ingestion-and-traceability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Source ingestion and traceability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-structured-teaching-unit-representation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Structured teaching-unit representation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-grounding-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Grounding checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-candidate-filtering-deduplication-and-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Candidate filtering, deduplication and selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-conservative-source-based-depth-enrichment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Conservative source-based depth enrichment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-pedagogical-ordering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Pedagogical ordering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-instructor-approval-and-advisory-refinement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Instructor approval and advisory refinement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#48-powerpoint-composition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 PowerPoint composition
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-api-design-and-data-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. API Design and Data Contracts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. API Design and Data Contracts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-api-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 API endpoints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-outline-data-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Outline data model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-error-handling-and-contract-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Error handling and contract integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-open-weight-model-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Open-Weight Model Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Open-Weight Model Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-model-and-inference-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Model and inference interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-why-inference-was-separated-from-the-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Why inference was separated from the application
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-multicloud-infrastructure-and-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Multicloud Infrastructure and Deployment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Multicloud Infrastructure and Deployment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-infrastructure-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Infrastructure profiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-actual-deployment-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Actual deployment approach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-cloudmesh-ai-vm-versus-lecture-application-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Cloudmesh AI VM versus lecture-application testing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-security-measures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Security measures
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-verification-methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Verification Methodology
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Verification Methodology">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-end-to-end-test-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 End-to-end test protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-automated-regression-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Automated regression tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-experimental-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Experimental Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Experimental Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-end-to-end-functional-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 End-to-end functional findings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-runtime-characteristics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Runtime characteristics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-interpretation-and-threats-to-validity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Interpretation and threats to validity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-comparison-with-original-midterm-ambitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Comparison with original midterm ambitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-devops-reproducibility-and-maintainability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. DevOps, Reproducibility, and Maintainability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. DevOps, Reproducibility, and Maintainability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-version-control-and-traceable-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Version control and traceable evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-shared-configuration-and-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Shared configuration and dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-maintainability-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Maintainability decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104-operational-cost-and-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4 Operational cost and cleanup
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-reproducing-the-verified-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Reproducing the Verified Workflow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Reproducing the Verified Workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-local-application-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Local application startup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-repeating-the-full-smoke-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Repeating the full smoke test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-presentation-structure-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 Presentation structure audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-design-trade-offs-and-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Design Trade-offs and Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-future-development-and-research-directions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Future Development and Research Directions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Future Development and Research Directions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-rigorous-educational-content-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.1 Rigorous educational-content evaluation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-independent-model-hosting-and-service-resilience" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.2 Independent model hosting and service resilience
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133-controlled-performance-and-cost-benchmarking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.3 Controlled performance and cost benchmarking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#134-document-understanding-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.4 Document understanding improvements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#135-production-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.5 Production architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-detailed-verification-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix A. Detailed Verification Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix A. Detailed Verification Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a1-per-provider-end-to-end-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.1 Per-provider end-to-end verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a2-aggregate-verification-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.2 Aggregate verification summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-b-deliverables-and-evidence-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix B. Deliverables and Evidence Index
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix B. Deliverables and Evidence Index">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#technical-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technical references
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-c-course-lecture-demo-and-mixed-format-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix C. Course-Lecture Demo and Mixed-Format Extension
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- Auto-generated from project/project.md; keep the canonical report in project/. -->
+
+<h1 id="ai-powered-lecture-slide-generator">AI-Powered Lecture Slide Generator</h1>
+<h2 id="source-grounded-educational-content-generation-with-open-weight-llms-and-multicloud-deployment">Source-Grounded Educational Content Generation with Open-Weight LLMs and Multicloud Deployment</h2>
+<p><strong>Final Technical Project Report — Cloud Computing, AI &amp; DevOps</strong></p>
+<table>
+<thead>
+<tr>
+<th>Project information</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Author</strong></td>
+<td>Alessandra Vellucci Solari</td>
+</tr>
+<tr>
+<td><strong>Course</strong></td>
+<td>Cloud Computing, AI &amp; DevOps</td>
+</tr>
+<tr>
+<td><strong>Instructor</strong></td>
+<td>Professor Gregor von Laszewski</td>
+</tr>
+<tr>
+<td><strong>Project type</strong></td>
+<td>Individual applied AI and software engineering project</td>
+</tr>
+<tr>
+<td><strong>Repository</strong></td>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665">cloudmesh-ai-luc/ale3665</a></td>
+</tr>
+<tr>
+<td><strong>Final application configuration</strong></td>
+<td>Lecture planner v0.7; quality, sequencing, and design v0.8</td>
+</tr>
+<tr>
+<td><strong>Evaluation date</strong></td>
+<td>December 9, 2026 (Chicago); December 10, 2026 (UTC)</td>
+</tr>
+<tr>
+<td><strong>Project outcome</strong></td>
+<td>Four of four infrastructure environments passed the complete PDF-to-PowerPoint smoke test</td>
+</tr>
+<tr>
+<td><strong>Original midterm deliverable</strong></td>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/project/midterm.md">midterm.md</a></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Project outcome.</strong> This work delivers a source-aware, instructor-reviewable PDF-to-PowerPoint application and demonstrates functional portability across four VM environments. Its application layer runs on the VMs while Qwen2.5:7B inference is served separately through a Windows-hosted Ollama endpoint. The evaluation and supporting evidence are discussed in Section 9 and documented in Appendix A.</p>
+</blockquote>
+<hr />
+<h2 id="abstract">Abstract</h2>
+<p>Preparing lecture presentations from technical reading materials is a demanding process involving extraction, selection, sequencing, fact checking, instructional design, and visual presentation. A direct prompt to a large language model may produce a superficially plausible deck while repeating concepts, omitting material, failing to represent all documents, or introducing unsupported details. The <strong>AI-Powered Lecture Slide Generator</strong> addresses these problems through a modular, source-aware workflow that separates generative extraction from deterministic validation and instructor approval.</p>
+<p>The system provides a browser interface and REST API implemented with <strong>FastAPI</strong>. It extracts page-level text from PDFs using <strong>PyMuPDF</strong>, requests structured teaching-unit candidates from <strong>Qwen2.5:7B through Ollama</strong>, verifies evidence excerpts against the source text, and applies rule-guided filtering, source balancing, instructional sequencing, and conservative enrichment. The instructor can review the proposed outline before an editable presentation is constructed using <strong>python-pptx</strong>. The application also supports a separate topic-driven generation endpoint.</p>
+<p>The project evaluates application portability across a local Multipass VM, Jetstream2 OpenStack, Amazon EC2, and Google Compute Engine. The same source-grounded request passed the end-to-end validation procedure on all four environments, including source-coverage and PowerPoint-export checks. The findings establish feasibility for the tested workload, not controlled cross-provider performance superiority or independent cloud-hosted model inference. Detailed per-provider timings, status codes, and other verification measurements appear in Appendix A. This implementation integrates AI, cloud architecture, secure networking, and automated software verification.</p>
+<p><strong>Keywords:</strong> educational AI; lecture synthesis; source grounding; instructional design; Qwen2.5; Ollama; FastAPI; PyMuPDF; python-pptx; OpenStack; Multipass; AWS; Google Cloud; DevOps.</p>
+<hr />
+<h2 id="1-introduction">1. Introduction</h2>
+<h3 id="11-problem-and-motivation">1.1 Problem and motivation</h3>
+<p>Educators often develop lecture decks from multiple sources, including articles, textbooks, reading packets, and prior lecture notes. A usable presentation is not simply a shorter document. It should communicate learning objectives, prioritize essential concepts, introduce prerequisites before advanced ideas, include enough supporting evidence to be credible, and balance material across the assigned readings.</p>
+<p>General-purpose LLMs can assist with summarization and prose generation, but a single unconstrained request to “create slides from these documents” has several weaknesses:</p>
+<ul>
+<li><strong>Unsupported statements:</strong> fluent outputs may contain claims that are not actually supported by the uploaded material.</li>
+<li><strong>Source imbalance:</strong> the model may overemphasize one PDF while neglecting others.</li>
+<li><strong>Concept repetition:</strong> similar ideas may occupy multiple slides under different titles.</li>
+<li><strong>Weak teaching order:</strong> examples, failure modes, or ethical implications may appear before foundational definitions.</li>
+<li><strong>Quantity mismatch:</strong> a generated outline may contain fewer or more slides than requested.</li>
+<li><strong>Limited reviewability:</strong> an opaque generation step makes it difficult to inspect and correct the plan before rendering.</li>
+</ul>
+<p>This project treats these problems as <strong>software and instructional-design constraints</strong>, rather than assuming that a more elaborate prompt alone will solve them.</p>
+<h3 id="12-guiding-engineering-question">1.2 Guiding engineering question</h3>
+<blockquote>
+<p>Can an instructor-reviewable, source-grounded AI pipeline reliably transform multiple text-based lecture PDFs into a presentation with an enforced slide count and source coverage, while the same application is functionally portable across four virtual-machine infrastructure providers?</p>
+</blockquote>
+<p>The answer supported by the completed evidence is <strong>yes for the documented three-PDF, 12-slide workload</strong>. The evidence does not imply that every conceivable PDF, academic subject, or slide count has been validated.</p>
+<h3 id="13-project-goals-and-evaluated-outcomes">1.3 Project goals and evaluated outcomes</h3>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Delivered capability or evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process multiple source PDFs</td>
+<td>Page-aware text extraction, source IDs, validation and chunking</td>
+<td>Implemented; three PDFs verified end-to-end</td>
+</tr>
+<tr>
+<td>Use an open-weight LLM</td>
+<td>Qwen2.5:7B served through Ollama</td>
+<td>Verified in the generation workflow</td>
+</tr>
+<tr>
+<td>Generate editable teaching outlines</td>
+<td>Structured API response and instructor workspace</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Improve grounding and traceability</td>
+<td>Evidence excerpts, source/page associations and slide footers</td>
+<td>Implemented with documented limits</td>
+</tr>
+<tr>
+<td>Avoid repeated or superficial slides</td>
+<td>v0.8 candidate filtering, deduplication and scoring</td>
+<td>Implemented and regression-tested</td>
+</tr>
+<tr>
+<td>Enforce slide count and input-source coverage</td>
+<td>Planner and API invariants; smoke checks</td>
+<td>12 slides/three sources in four provider tests</td>
+</tr>
+<tr>
+<td>Improve teaching progression</td>
+<td>Stage-aware sequencing with validated LLM suggestions</td>
+<td>Implemented and regression-tested</td>
+</tr>
+<tr>
+<td>Export PowerPoint</td>
+<td>Deterministic python-pptx renderer</td>
+<td>Four successful exports</td>
+</tr>
+<tr>
+<td>Run on Multipass, Jetstream2, AWS and GCP</td>
+<td>Repeated deployment of a common application snapshot</td>
+<td><strong>4/4 functional tests passed</strong></td>
+</tr>
+<tr>
+<td>Establish a reproducible test record</td>
+<td>pytest, JSON smoke reports and documented procedures</td>
+<td>46 local tests passed; four provider reports committed</td>
+</tr>
+<tr>
+<td>Quantify learning gains or factual correctness</td>
+<td>Expert annotation, human evaluation, benchmark datasets</td>
+<td>Not established by current tests</td>
+</tr>
+</tbody>
+</table>
+<p>The original proposed goals and their midterm context remain in <a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/project/midterm.md"><strong>midterm.md</strong></a>. This final report distinguishes the implemented and tested capabilities from future work.</p>
+<hr />
+<h2 id="2-functional-scope-and-user-workflow">2. Functional Scope and User Workflow</h2>
+<h3 id="21-main-demonstrated-workflow">2.1 Main demonstrated workflow</h3>
+<p>The principal final-project workflow is a <strong>multi-PDF, staged lecture-generation workspace</strong>:</p>
+<ol>
+<li>The educator opens the browser workspace at <code>/lecture-workspace</code>.</li>
+<li>The educator uploads one or more valid, text-based lecture PDFs.</li>
+<li>The educator specifies a title, audience level (<code>beginner</code>, <code>intermediate</code>, or <code>advanced</code>), and requested number of slides.</li>
+<li>The application extracts source text and requests structured teaching-unit candidates from Qwen.</li>
+<li>Deterministic rules validate evidence, filter duplicate and weak units, and organize a source-balanced outline.</li>
+<li>The educator inspects the outline and its source associations; optional refinement suggestions may be reviewed.</li>
+<li>The approved outline is converted to an editable <code>.pptx</code> presentation.</li>
+<li>The exported content slides include source-material attribution footers.</li>
+</ol>
+<p>The application also provides a <strong>topic-driven generation endpoint</strong> and a legacy direct multi-PDF endpoint. Those functions are part of the codebase, but the four reported full smoke tests specifically exercised the <strong>staged PDF outline-and-export workflow</strong>.</p>
+<h3 id="22-input-and-output-boundaries">2.2 Input and output boundaries</h3>
+<p>The staged workflow's limits are defined in <code>lecture_workflow.py</code> and <code>lecture_routes.py</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th style="text-align: right;">Staged workflow limit</th>
+<th>Engineering purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uploaded documents</td>
+<td style="text-align: right;">1–20 PDFs</td>
+<td>Bound request complexity</td>
+</tr>
+<tr>
+<td>Individual file size</td>
+<td style="text-align: right;">10 MiB</td>
+<td>Avoid unbounded uploads</td>
+</tr>
+<tr>
+<td>Aggregate PDF pages</td>
+<td style="text-align: right;">300</td>
+<td>Bound extraction work</td>
+</tr>
+<tr>
+<td>Extracted characters</td>
+<td style="text-align: right;">240,000</td>
+<td>Bound text processing</td>
+</tr>
+<tr>
+<td>Text sections</td>
+<td style="text-align: right;">65</td>
+<td>Limit sequential inference workload</td>
+</tr>
+<tr>
+<td>Requested slides</td>
+<td style="text-align: right;">At least document count + 1, up to 60</td>
+<td>Reserve title and ensure source representation</td>
+</tr>
+<tr>
+<td>Audience levels</td>
+<td style="text-align: right;">3</td>
+<td>Adapt instructional framing</td>
+</tr>
+<tr>
+<td>Teaching points</td>
+<td style="text-align: right;">1–4 per content slide in the validated plan</td>
+<td>Maintain readable, bounded content</td>
+</tr>
+</tbody>
+</table>
+<p>These are <strong>code limits rather than experimentally established capacity guarantees</strong>. The separately implemented <code>/generate-from-pdfs</code> route has a narrower contract of 1–5 PDFs and 2–30 slides. The successful cross-cloud workload used three PDFs and 12 slides.</p>
+<h3 id="23-intended-user-value">2.3 Intended user value</h3>
+<p>The system reduces the mechanical steps involved in converting readings into slide structures, while allowing the educator to retain the final editorial decision. Its value proposition is <strong>assisted lecture preparation with explicit constraints</strong>, not autonomous certification of educational accuracy.</p>
+<hr />
+<h2 id="3-system-architecture">3. System Architecture</h2>
+<h3 id="31-architectural-approach">3.1 Architectural approach</h3>
+<p>The application is a <strong>modular Python web service with a remote inference dependency</strong>. The web server performs request validation, document processing, teaching-unit selection, sequencing and file generation. The language model is called through a configurable Ollama HTTP endpoint. This separation makes the application deployable on small VMs without installing a 7-billion-parameter model locally on every instance.</p>
+<p>The key boundary is between <strong>probabilistic model proposals</strong> and <strong>deterministic Python checks</strong>. Qwen proposes structured teaching content and may suggest an ordering; the application verifies the response schema, source coverage, content quantity and key ordering constraints. The educator remains responsible for approving the plan.</p>
+<h3 id="32-end-to-end-processing-diagram">3.2 End-to-end processing diagram</h3>
+<pre><code class="language-mermaid">flowchart TD
+    U[Educator / browser workspace] --&gt; A[FastAPI application]
+    A --&gt; V[Input validation and PDF intake]
+    V --&gt; P[PyMuPDF page-level text extraction]
+    P --&gt; C[Bounded source-aware chunking]
+    C --&gt; Q[Qwen2.5:7B: candidate teaching units]
+    Q --&gt; E[Exact evidence-span and schema validation]
+    E --&gt; S[v0.8 quality selection and source coverage]
+    S --&gt; D[Source-page detail enrichment]
+    D --&gt; O[Instructional sequencing and constraints]
+    O --&gt; R[Reviewable outline / source associations]
+    R --&gt; H[Instructor approval or optional edits]
+    H --&gt; X[python-pptx deterministic renderer]
+    X --&gt; F[Editable PPTX with attribution footers]
+    Q -. Ollama API over SSH tunnel .-&gt; W[Windows-hosted Ollama inference service]
+</code></pre>
+<p>The diagram is logical: the Windows-hosted Ollama service is external to each cloud VM, even when the remote application sees its forwarded endpoint as <code>127.0.0.1:11434</code>.</p>
+<h3 id="33-technology-stack">3.3 Technology stack</h3>
+<table>
+<thead>
+<tr>
+<th>Subsystem</th>
+<th>Implementation</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend</td>
+<td>HTML, CSS, JavaScript</td>
+<td>PDF upload, settings, outline review and download</td>
+</tr>
+<tr>
+<td>Backend/API</td>
+<td>FastAPI and Uvicorn</td>
+<td>Input handling, response schemas and orchestration</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Pydantic v2</td>
+<td>Validate source references and outline shape</td>
+</tr>
+<tr>
+<td>Document extraction</td>
+<td>PyMuPDF</td>
+<td>Read selectable text and preserve page references</td>
+</tr>
+<tr>
+<td>AI model</td>
+<td>Qwen2.5:7B via Ollama</td>
+<td>Structured content extraction and optional pedagogical ordering</td>
+</tr>
+<tr>
+<td>Teaching pipeline</td>
+<td>Python modules, v0.7/v0.8</td>
+<td>Deduplicate, select, enrich and sequence teaching concepts</td>
+</tr>
+<tr>
+<td>Presentation export</td>
+<td>python-pptx</td>
+<td>Generate editable 16:9 PowerPoint files</td>
+</tr>
+<tr>
+<td>Application host</td>
+<td>Ubuntu 24.04 VMs</td>
+<td>Consistent Python runtime across four providers</td>
+</tr>
+<tr>
+<td>Model connectivity</td>
+<td>SSH port forwarding</td>
+<td>Keep application/model API ports private</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>pytest and provider-neutral smoke runner</td>
+<td>Unit, API contract and end-to-end checks</td>
+</tr>
+<tr>
+<td>Source control</td>
+<td>Git and GitHub</td>
+<td>Version history, evidence and release documentation</td>
+</tr>
+</tbody>
+</table>
+<p>The FastAPI package declares application metadata version <code>0.1.0</code> in <code>main.py</code>; <strong>v0.8</strong> refers specifically to the lecture-quality and design pipeline selected through environment variables, not a published semantic-version package release.</p>
+<h3 id="34-principal-source-modules">3.4 Principal source modules</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Main responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/src/lecture_slide_generator/main.py"><code>main.py</code></a></td>
+<td>FastAPI entry point; health, topic and direct-PDF routes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/src/lecture_slide_generator/lecture_routes.py"><code>lecture_routes.py</code></a></td>
+<td>Staged PDF outline and PowerPoint export endpoints</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/src/lecture_slide_generator/lecture_workflow.py"><code>lecture_workflow.py</code></a></td>
+<td>PDF limits, parsing, planner selection and approved-content transformation</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/src/lecture_slide_generator/teaching_unit_extractor.py"><code>teaching_unit_extractor.py</code></a></td>
+<td>Passage chunking, Qwen calls and evidence checking</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/src/lecture_slide_generator/planner_v07.py"><code>planner_v07.py</code></a></td>
+<td>TeachingUnit model, deduplication and slide-count guarantees</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/src/lecture_slide_generator/lecture_v07_adapter.py"><code>lecture_v07_adapter.py</code></a></td>
+<td>Connect extraction and quality pipeline to the API's plan format</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/src/lecture_slide_generator/quality_selector_v08.py"><code>quality_selector_v08.py</code></a></td>
+<td>Balanced source selection, rejection of repeats and weak candidates</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/src/lecture_slide_generator/depth_v08.py"><code>depth_v08.py</code></a></td>
+<td>Conservative enrichment from cited source pages</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/src/lecture_slide_generator/sequencing_v08.py"><code>sequencing_v08.py</code></a></td>
+<td>Instructional-stage ordering, guarded prerequisites and fallbacks</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/src/lecture_slide_generator/refinement.py"><code>refinement.py</code></a></td>
+<td>Advisory overlap/title changes requiring educator review</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/src/lecture_slide_generator/generator.py"><code>generator.py</code></a></td>
+<td>Presentation entry point and design-configuration selection</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/src/lecture_slide_generator/presentation_v08.py"><code>presentation_v08.py</code></a></td>
+<td>Content-aware PowerPoint layouts</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/src/lecture_slide_generator/llm.py"><code>llm.py</code></a></td>
+<td>Configurable Ollama endpoint and direct topic-generation workflow</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/deploy/provider_smoke.py"><code>deploy/provider_smoke.py</code></a></td>
+<td>Common HTTP, PDF outline and PPTX verification protocol</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/tools/audit_pptx.py"><code>tools/audit_pptx.py</code></a></td>
+<td>Local presentation structure and source-footer inspection</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-ai-pipeline-and-algorithms">4. AI Pipeline and Algorithms</h2>
+<h3 id="41-source-ingestion-and-traceability">4.1 Source ingestion and traceability</h3>
+<p>Each uploaded PDF is checked for a PDF header, acceptable file size, extractable pages and valid text content. The application rejects protected, unreadable and image-only documents lacking selectable text, rather than pretending to have processed them. Each source is assigned a request-local identifier such as <code>S1</code>, <code>S2</code>, or <code>S3</code>, and page numbers are retained.</p>
+<p>In the v0.7 teaching-unit extractor, text is divided into <strong>3,800-character chunks with 250 characters of overlap</strong>. Overlap reduces the chance that a definition is split across two model requests, while the maximum section count limits inference work.</p>
+<p>The application does not intentionally persist uploaded PDFs to a document database; that should not be interpreted as an independently audited end-to-end privacy or retention guarantee covering every hosting component.</p>
+<h3 id="42-structured-teaching-unit-representation">4.2 Structured teaching-unit representation</h3>
+<p>Instead of immediately asking Qwen for slides, the pipeline constructs a set of <strong>teaching units</strong>. Each unit has one specific topic, its learning objective, a small set of teaching points, a pedagogical category and source evidence.</p>
+<pre><code class="language-python">TeachingUnit(
+    title=&quot;Introduction to Model Evaluation&quot;,
+    objective=&quot;Distinguish training and evaluation behavior&quot;,
+    points=(&quot;A supported teaching point&quot;, &quot;Another supported teaching point&quot;),
+    source_id=&quot;S2&quot;,
+    source_page=4,
+    category=&quot;evaluation&quot;,
+    evidence=&quot;An exact quotation copied from the source passage.&quot;
+)
+</code></pre>
+<p><em>This is an illustrative record format, not a quotation from a submitted PDF.</em></p>
+<p>The extractor recognizes categories such as <strong>foundation, definition, comparison, mechanism, example, application, evaluation, ethics, and summary</strong>. This intermediate representation makes selection, ordering and provenance independently testable.</p>
+<h3 id="43-grounding-checks">4.3 Grounding checks</h3>
+<p>The model is prompted to produce JSON and copy a short <strong>contiguous evidence excerpt</strong> from the passage being analyzed. The Python validator checks that the result is structurally valid and that the normalized excerpt can be found in the original passage. Candidate units without adequate evidence or teaching fields are rejected.</p>
+<p>This is a useful guardrail against obviously unsupported citation strings, but <strong>an exact evidence substring is not proof that the associated paraphrase or conclusion is correct</strong>. A copied sentence can still be misinterpreted. Instructor review is therefore an explicit part of the workflow.</p>
+<p>The source text is labeled as untrusted data in the model prompt. This helps distinguish document content from developer instructions but does not constitute a complete prompt-injection defense.</p>
+<h3 id="44-candidate-filtering-deduplication-and-selection">4.4 Candidate filtering, deduplication and selection</h3>
+<p>The quality selector performs several deterministic operations:</p>
+<ol>
+<li>Normalize teaching points to detect repeated units, including identical point sets under different titles.</li>
+<li>Filter overt slide-author instructions that are not genuine lecture topics.</li>
+<li>Detect strong title or content similarity using normalized tokens, Jaccard overlap and sequence similarity.</li>
+<li>Reserve at least one eligible unit for <strong>every uploaded PDF</strong>.</li>
+<li>Prefer substantive units, foundational coverage and a diverse mix of lecture stages while discouraging overrepresentation of a single source.</li>
+<li>Select exactly the necessary number of content units or report that the available distinct evidence is insufficient.</li>
+</ol>
+<p>For token sets (A) and (B), the implementation uses the familiar Jaccard similarity:</p>
+<p>[
+J(A,B)=\frac{|A\cap B|}{|A\cup B|}
+]</p>
+<p>The exact thresholds and additional checks are encoded in <a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/src/lecture_slide_generator/quality_selector_v08.py"><code>quality_selector_v08.py</code></a>. The scoring function is <strong>a handcrafted engineering heuristic</strong>, not a trained model or a validated measure of educational quality.</p>
+<p>If a lecture requests <strong>N slides</strong>, the planner must provide <strong>N − 1 distinct content units</strong> plus the title slide. When it cannot do so, it raises an insufficient-content error rather than inventing filler slides.</p>
+<h3 id="45-conservative-source-based-depth-enrichment">4.5 Conservative source-based depth enrichment</h3>
+<p>Selected units may have too little detail for a useful lecture slide. The depth module addresses this by searching the <strong>same cited source page</strong> for related sentences near the evidence quotation. Candidate additions must pass lexical relevance, format and duplication tests. The function preserves existing points and adds only literal source sentences, up to the configured content limit.</p>
+<p>This trades creativity for traceability. It avoids generating entirely new details during the enrichment step, but may omit useful paraphrases or select nearby text whose educational relevance still requires human judgment.</p>
+<h3 id="46-pedagogical-ordering">4.6 Pedagogical ordering</h3>
+<p>The instructional sequencer organizes concepts into stages:</p>
+<pre><code class="language-text">Foundations → Core concepts → Methods → Failure modes → Evaluation
+            → Applications → Deployment → Responsible use → Synthesis
+</code></pre>
+<p>Qwen may suggest stages, a complete ordering and limited prerequisites. The application validates the proposed titles and dependencies and prevents model suggestions from moving unambiguous topics into inappropriate stages. For example, foundational definitions should precede specialized methods, and incident response should not become the opening definition of a subject.</p>
+<p>If a proposed ordering is malformed or its dependencies are inconsistent, the system falls back to <strong>deterministic stage-based sequencing</strong>. All chosen slide content is retained. The implementation does not claim to discover a universally optimal curriculum order.</p>
+<h3 id="47-instructor-approval-and-advisory-refinement">4.7 Instructor approval and advisory refinement</h3>
+<p>The outline is returned as structured data that includes <strong>slide title, teaching points, source identifiers and source pages</strong>. The separate <code>/api/lecture/refine</code> endpoint can produce advisory proposals about possibly duplicated slides or imprecise titles. The instructor decides whether to apply them. Proposed mergers preserve distinct listed points and source identifiers where possible.</p>
+<p>The refinement module does not have access to the complete original PDF during a suggestion request, so its recommendations <strong>must not be treated as independent factual verification</strong>.</p>
+<h3 id="48-powerpoint-composition">4.8 PowerPoint composition</h3>
+<p>The approved plan is rendered using <strong>python-pptx</strong>, without asking the model to write PowerPoint XML or alter the approved content. The v0.8 renderer uses a 16:9 canvas and selects layouts by content shape:</p>
+<ul>
+<li>a prominent <strong>key-idea</strong> card when a slide has one substantive point;</li>
+<li>numbered <strong>workflow</strong> steps for procedural material;</li>
+<li>multi-column <strong>comparison or concept cards</strong> for several related points;</li>
+<li>consistent typography, visual hierarchy, section identifiers and slide numbers.</li>
+</ul>
+<p>The export route appends a small <strong>source-material footer</strong> to content slides with available document names and page references. The final PPTX is editable in ordinary presentation software. A source footer provides traceability, not a peer-reviewed factual citation.</p>
+<hr />
+<h2 id="5-api-design-and-data-contracts">5. API Design and Data Contracts</h2>
+<h3 id="51-api-endpoints">5.1 API endpoints</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Route</th>
+<th>Role</th>
+<th>Covered by the four full smoke tests?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/</code></td>
+<td>Redirect to the lecture workspace</td>
+<td>Not separately recorded</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/health</code></td>
+<td>Process health response</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/lecture-workspace</code></td>
+<td>Serve the browser interface</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/lecture/outline</code></td>
+<td>Build source-associated outline from PDFs</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/lecture/export</code></td>
+<td>Render the supplied plan into PPTX</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/lecture/refine</code></td>
+<td>Offer optional outline refinements</td>
+<td>Implemented, not part of full provider smoke</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/generate</code></td>
+<td>Direct topic-based presentation generation</td>
+<td>Implemented, not part of full provider smoke</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/generate-from-pdfs</code></td>
+<td>Legacy direct multi-PDF generation</td>
+<td>Implemented, not part of full provider smoke</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-outline-data-model">5.2 Outline data model</h3>
+<p>The staged API returns a <code>Plan</code> object. The representative structure below is <strong>illustrative</strong>, not a transcript of a model output:</p>
+<pre><code class="language-json">{
+  &quot;title&quot;: &quot;Foundations of Artificial Intelligence&quot;,
+  &quot;skill_level&quot;: &quot;advanced&quot;,
+  &quot;sources&quot;: [
+    {&quot;source_id&quot;: &quot;S1&quot;, &quot;filename&quot;: &quot;Lecture_01.pdf&quot;},
+    {&quot;source_id&quot;: &quot;S2&quot;, &quot;filename&quot;: &quot;Lecture_02.pdf&quot;}
+  ],
+  &quot;outline&quot;: [
+    {
+      &quot;title&quot;: &quot;Fundamental Concepts&quot;,
+      &quot;points&quot;: [&quot;Source-grounded teaching point one&quot;, &quot;Source-grounded teaching point two&quot;],
+      &quot;source_ids&quot;: [&quot;S1&quot;],
+      &quot;source_pages&quot;: {&quot;S1&quot;: [2]}
+    }
+  ],
+  &quot;quality_warnings&quot;: []
+}
+</code></pre>
+<p>Pydantic validation enforces valid audience levels, unique source IDs, known references, nonempty outline content and representation of each listed input source. The actual successful end-to-end requests returned <strong>11 content slides plus one title slide</strong>, with all three test PDFs represented across the outline.</p>
+<h3 id="53-error-handling-and-contract-integrity">5.3 Error handling and contract integrity</h3>
+<p>Client-side validation errors are returned for invalid document types, file sizes, slide counts and related constraints. Problems with model communication or export are logged and returned as generation failures. The provider smoke runner checks <strong>more than <code>/health</code></strong>: it requires a valid outline, expected slide count, source coverage and a structurally recognizable PPTX export.</p>
+<hr />
+<h2 id="6-open-weight-model-integration">6. Open-Weight Model Integration</h2>
+<h3 id="61-model-and-inference-interface">6.1 Model and inference interface</h3>
+<p>The selected model is <strong>Qwen2.5:7B</strong>, served with Ollama. The relevant runtime configuration is:</p>
+<pre><code class="language-bash">OLLAMA_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=qwen2.5:7b
+LECTURE_PLANNER=v07
+LECTURE_QUALITY=v08
+LECTURE_DESIGN=v08
+</code></pre>
+<p>The source-extraction workflow requests non-streaming, JSON-formatted responses with a low temperature and a context configuration of 8,192 tokens. The independent topic-prompt route has its own prompt and generation settings. Model outputs are validated as data; JSON formatting is requested but not blindly assumed.</p>
+<h3 id="62-why-inference-was-separated-from-the-application">6.2 Why inference was separated from the application</h3>
+<p>Some tested VM types have approximately <strong>1 GiB RAM</strong>, which is appropriate for the lightweight web application but not for running a 7B-parameter language model locally under the same constraints. Instead:</p>
+<ul>
+<li><strong>Application plane:</strong> FastAPI, PDF processing, lecture-quality logic and PPTX export run on the chosen VM.</li>
+<li><strong>Inference plane:</strong> Windows-hosted Ollama runs Qwen2.5:7B.</li>
+<li><strong>Connectivity plane:</strong> authenticated SSH tunnels connect the VM's local Ollama endpoint to the Windows service.</li>
+</ul>
+<p>This architecture makes one application build usable across several infrastructure targets. The operational cost is dependence on the Windows machine, its model process, network connectivity and an active tunnel. The four-cloud result <strong>must not be interpreted as four independently hosted model inference deployments</strong>.</p>
+<hr />
+<h2 id="7-multicloud-infrastructure-and-deployment">7. Multicloud Infrastructure and Deployment</h2>
+<h3 id="71-infrastructure-profiles">7.1 Infrastructure profiles</h3>
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Provider / role</th>
+<th>Tested machine</th>
+<th>Inference location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Multipass</strong></td>
+<td>Local VM baseline</td>
+<td>Ubuntu 24.04, 2 vCPU, 2 GiB RAM, 15 GB disk</td>
+<td>Windows Ollama through SSH forwarding</td>
+</tr>
+<tr>
+<td><strong>Jetstream2</strong></td>
+<td>Research-cloud OpenStack</td>
+<td>Ubuntu 24.04, <code>m3.small</code>, 2 vCPU, 6 GiB RAM, 20 GB disk</td>
+<td>Windows Ollama through SSH reverse tunnel</td>
+</tr>
+<tr>
+<td><strong>AWS EC2</strong></td>
+<td>Public-cloud deployment, <code>us-east-2</code> (Ohio)</td>
+<td>Existing Ubuntu 24.04 <code>t3.micro</code>, 2 vCPU, approximately 1 GiB RAM</td>
+<td>Windows Ollama through SSH reverse tunnel</td>
+</tr>
+<tr>
+<td><strong>Google Cloud</strong></td>
+<td>Compute Engine, <code>us-central1-a</code> (Iowa)</td>
+<td>Ubuntu 24.04 <code>e2-micro</code>, approximately 1 GiB RAM, 15 GB standard disk</td>
+<td>Windows Ollama through SSH reverse tunnel</td>
+</tr>
+</tbody>
+</table>
+<p>These environments are <strong>not hardware-matched benchmark subjects</strong>; instance types, memory, cloud networks and boot disks differ.</p>
+<h3 id="72-actual-deployment-approach">7.2 Actual deployment approach</h3>
+<p>The four live deployments used a common pattern:</p>
+<ol>
+<li>Authenticate to the infrastructure provider with its appropriate account and CLI.</li>
+<li>Create or select a suitable Ubuntu VM.</li>
+<li>Configure SSH keys and restrict ingress to authorized clients.</li>
+<li>Transfer a committed application snapshot using Git archive and secure copying.</li>
+<li>Create a Python virtual environment and install <code>deploy/requirements.runtime.txt</code>.</li>
+<li>Start FastAPI/Uvicorn, with systemd used for the cloud-hosted application services.</li>
+<li>Bind the application service to the VM loopback interface.</li>
+<li>Establish local forwarding for browser/HTTP testing and reverse forwarding for Ollama.</li>
+<li>Verify application health <strong>and</strong> that the remote VM can reach the intended Qwen model.</li>
+<li>Execute <code>deploy/provider_smoke.py --full</code> and commit the JSON evidence.</li>
+</ol>
+<p>The repository also contains a Dockerfile and Compose configuration. <strong>The recorded four-provider tests used Python-based deployments, not four independently verified Docker Compose deployments.</strong></p>
+<h3 id="73-cloudmesh-ai-vm-versus-lecture-application-testing">7.3 Cloudmesh AI VM versus lecture-application testing</h3>
+<p>The broader course included Cloudmesh AI VM provider diagnostics and infrastructure code contributions. For this final project, provider-native tools—Multipass, the OpenStack CLI, AWS CLI and <code>gcloud</code>—were used to provision or access application hosts, while a <strong>single application-specific smoke runner</strong> verified the generation workflow.</p>
+<p>A successful Cloudmesh provider test or VM doctor check is different from a successful lecture-generator test. The evidence reported here is based on the <strong>actual PDF-to-PPTX application requests</strong>, not merely on being able to create a VM or connect over SSH.</p>
+<h3 id="74-security-measures">7.4 Security measures</h3>
+<ul>
+<li>FastAPI ran on <code>127.0.0.1:8000</code> within each remote VM.</li>
+<li>Ollama was accessed through loopback and SSH reverse tunneling rather than a public inference port.</li>
+<li>Provider firewall or security-group rules restricted SSH ingress.</li>
+<li>OpenStack application credentials, AWS identity material, Google Cloud authorization files and SSH private keys were kept out of the committed repository.</li>
+<li>The Google VM used a custom VPC/subnet and a restricted SSH firewall rule.</li>
+<li>Source-PDF text was treated as untrusted data in extraction prompts.</li>
+</ul>
+<p>This was an appropriately restricted academic demonstration; it was <strong>not</strong> a formal penetration test, third-party security audit or production compliance certification.</p>
+<hr />
+<h2 id="8-verification-methodology">8. Verification Methodology</h2>
+<h3 id="81-end-to-end-test-protocol">8.1 End-to-end test protocol</h3>
+<p>The same provider-neutral runner performed the following steps for each VM:</p>
+<ol>
+<li><code>GET /health</code> — require HTTP 200.</li>
+<li><code>GET /lecture-workspace</code> — require HTTP 200.</li>
+<li><code>POST /api/lecture/outline</code> — submit <strong>three text-based PDFs</strong>, <code>advanced</code> audience, and <strong>12 requested slides</strong>.</li>
+<li>Confirm a successful outline response, <strong>11 content slides plus the title slide</strong>, and <strong>three represented source IDs</strong>.</li>
+<li><code>POST /api/lecture/export</code> with the structured outline.</li>
+<li>Confirm HTTP 200, check key PPTX/OOXML structures and count <strong>12 slide XML members</strong>.</li>
+<li>Write a JSON record with provider, UTC timestamp, per-stage duration and success/failure.</li>
+</ol>
+<p>This protocol tests a real application request, not merely the server process. It does not automatically inspect the pedagogical meaning of every slide.</p>
+<h3 id="82-automated-regression-tests">8.2 Automated regression tests</h3>
+<p>From the repository root, the following command returned <strong>46 passed</strong>:</p>
+<pre><code class="language-bash">PYTHONPATH=src python -m pytest -q tests/
+</code></pre>
+<p>The regression suite includes tests for schema constraints, source balancing, duplicate rejection, insufficient-content handling, quality selection, stage-order preservation, malformed model response fallback, deterministic PPTX content retention and the smoke-runner contract. Some tests use offline fixtures or a local fake HTTP server; <strong>46 passing tests does not mean 46 real cloud deployments</strong>.</p>
+<p>A separately generated 12-slide local deck was also inspected with <code>tools/audit_pptx.py</code>, with <strong>zero structural warnings</strong> reported. The audit detects certain missing text, brief content and source-footer issues; it is <strong>not</strong> an independent fact checker.</p>
+<hr />
+<h2 id="9-experimental-results">9. Experimental Results</h2>
+<h3 id="91-end-to-end-functional-findings">9.1 End-to-end functional findings</h3>
+<p>All four deployments completed the same three-PDF, Advanced-audience, 12-slide
+workflow successfully. Each provider returned successful health, workspace,
+outline-generation, and export responses. The exported PowerPoint files retained
+the requested slide count, and all three documents were represented in the outline.
+These observations demonstrate functional portability for the tested configuration.
+The per-provider status codes, slide counts, file sizes, and timing measurements
+are reported in <strong>Appendix A</strong> and retained in the original JSON evidence files.</p>
+<h3 id="92-runtime-characteristics">9.2 Runtime characteristics</h3>
+<p>Outline generation took approximately 50–57 seconds in these single observed
+runs; deterministic PowerPoint export completed in less than one second for each.
+Those differences are descriptive rather than comparative benchmarks because
+all four applications depended on a common, externally hosted Windows Ollama
+inference service. <strong>Appendix A</strong> provides the exact measurements and aggregate
+verification totals.</p>
+<h3 id="93-interpretation-and-threats-to-validity">9.3 Interpretation and threats to validity</h3>
+<p><strong>What the evidence supports:</strong> the tested application succeeded across four infrastructure environments; each provider returned the expected HTTP responses, source coverage, slide count and structurally recognizable PPTX content.</p>
+<p><strong>What the evidence does not support:</strong> a claim that Jetstream2 is fundamentally faster than AWS, that all generated teaching claims are factual, that every configuration limit has been stress-tested, or that the VMs ran Qwen independently.</p>
+<p>Major confounding variables include shared model hosting, Ollama warm/cold state, tunnel overhead, different VM sizes, network jitter and lack of repeated trials. The four timings should therefore be interpreted as <strong>operational observations validating functional portability</strong>, not as an experimental ranking of cloud performance.</p>
+<h3 id="94-comparison-with-original-midterm-ambitions">9.4 Comparison with original midterm ambitions</h3>
+<p>The midterm proposal included broader targets, such as larger document batches, diverse lecture topics, quantified essential-concept coverage and performance/resource analyses. The verified four-provider smoke tests used <strong>three PDFs and one common request configuration</strong>. They <strong>do not establish</strong> achievement of all earlier targets. This distinction is intentional and preserves the integrity of the final evaluation.</p>
+<hr />
+<h2 id="10-devops-reproducibility-and-maintainability">10. DevOps, Reproducibility, and Maintainability</h2>
+<h3 id="101-version-control-and-traceable-evidence">10.1 Version control and traceable evidence</h3>
+<p>The development history records the v0.8 quality improvements, additional regression tests, stabilization of deployment scripts, and individual successful cloud provider reports. The work is organized into application source, tests, deployment configuration, project documentation and machine-readable results.</p>
+<p>Committing separate reports helps reviewers verify actual outcomes instead of relying on screenshots or verbal claims. Each report contains a test timestamp, provider label, HTTP checks, durations, output size and final status.</p>
+<h3 id="102-shared-configuration-and-dependencies">10.2 Shared configuration and dependencies</h3>
+<p>The common Python dependencies are defined in <a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/deploy/requirements.runtime.txt"><code>deploy/requirements.runtime.txt</code></a>. Application behavior is controlled through explicit environment variables rather than modifying source code for each cloud:</p>
+<pre><code class="language-bash">LECTURE_PLANNER=v07
+LECTURE_QUALITY=v08
+LECTURE_DESIGN=v08
+OLLAMA_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=qwen2.5:7b
+</code></pre>
+<p>The dependency specification contains bounded version ranges rather than a fully pinned, hash-locked environment. This improves flexibility but does <strong>not guarantee identical future dependency builds</strong>; a future hardening effort should create a reproducible lockfile or image digest.</p>
+<h3 id="103-maintainability-decisions">10.3 Maintainability decisions</h3>
+<ul>
+<li><strong>Separate modules</strong> keep PDF parsing, inference, selection, sequencing and presentation formatting independently testable.</li>
+<li><strong>Typed API models</strong> make invalid plans more difficult to propagate through export.</li>
+<li><strong>Deterministic checks</strong> provide predictable behavior around slide counts and source representation.</li>
+<li><strong>Graceful ordering fallbacks</strong> reduce dependence on perfect model compliance.</li>
+<li><strong>Provider-neutral tests</strong> minimize duplicated verification logic across VM platforms.</li>
+<li><strong>Explicit evidence files</strong> support inspection and regression review.</li>
+</ul>
+<h3 id="104-operational-cost-and-cleanup">10.4 Operational cost and cleanup</h3>
+<p>The final evaluation used an existing AWS instance, a dedicated Jetstream2 VM, a Multipass VM and a Google Cloud Free Trial VM. Cloud costs depend on actual provider billing, resource uptime, storage and IP allocations. This report <strong>does not claim a measured total monetary cost</strong> because no complete billing export was collected as part of the four end-to-end results. Idle instances, disks and IP resources should be stopped or released where appropriate after the demonstration.</p>
+<hr />
+<h2 id="11-reproducing-the-verified-workflow">11. Reproducing the Verified Workflow</h2>
+<h3 id="111-local-application-startup">11.1 Local application startup</h3>
+<p>With the existing Python environment activated and a working Ollama server reachable:</p>
+<pre><code class="language-bash">cd ~/ale3665
+source ~/.venvs/lecture-slide-generator/bin/activate
+
+PYTHONPATH=src python -m pytest -q tests/
+
+LECTURE_PLANNER=v07 \
+LECTURE_QUALITY=v08 \
+LECTURE_DESIGN=v08 \
+PYTHONPATH=src \
+uvicorn lecture_slide_generator.main:app \
+  --host 127.0.0.1 --port 8000
+</code></pre>
+<p>Open <code>http://127.0.0.1:8000/lecture-workspace</code> on the machine where the port is accessible. This is a <strong>local address</strong>, not a public deployment URL.</p>
+<h3 id="112-repeating-the-full-smoke-test">11.2 Repeating the full smoke test</h3>
+<p>With the correct SSH forward established for a chosen environment:</p>
+<pre><code class="language-bash">python deploy/provider_smoke.py \
+  --provider google-cloud \
+  --url http://127.0.0.1:8003 \
+  --full \
+  --slides 12 \
+  --audience advanced \
+  --pdf /path/to/Lecture_01_AI_Foundations.pdf \
+  --pdf /path/to/Lecture_02_Machine_Learning_Basics.pdf \
+  --pdf /path/to/Lecture_03_Responsible_AI_Applications.pdf \
+  --output /tmp/google-cloud-repeat.json
+</code></pre>
+<p>Provider labels accepted by the smoke runner are <code>multipass</code>, <code>jetstream2</code>, <code>aws</code>, and <code>google-cloud</code>. Local forwarded ports during the recorded tests were <strong>8000, 8001, 8002, and 8003</strong>, respectively. A rerun should use a <strong>new output filename</strong> instead of overwriting the historical committed evidence.</p>
+<p>For provider-specific access and infrastructure procedures, see <a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/deploy/MULTICLOUD_RUNBOOK.md"><code>deploy/MULTICLOUD_RUNBOOK.md</code></a>. The Docker/Compose files in that directory are supporting deployment artifacts, <strong>not evidence of four successful Docker-based deployments</strong>.</p>
+<h3 id="113-presentation-structure-audit">11.3 Presentation structure audit</h3>
+<pre><code class="language-bash">python tools/audit_pptx.py /path/to/lecture.pptx
+</code></pre>
+<p>This prints the deck's slide count and structural warnings. It is not a substitute for instructor review of factual correctness, slide readability or pedagogical sequencing.</p>
+<hr />
+<h2 id="12-design-trade-offs-and-limitations">12. Design Trade-offs and Limitations</h2>
+<table>
+<thead>
+<tr>
+<th>Design choice</th>
+<th>Benefit</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows-hosted inference separated from VM hosting</td>
+<td>Small VM footprints; model endpoint reused across providers</td>
+<td>External service and tunnel dependency; no model failover</td>
+</tr>
+<tr>
+<td>Exact quoted evidence validation</td>
+<td>Rejects obviously untraceable excerpts</td>
+<td>Does not establish semantic entailment</td>
+</tr>
+<tr>
+<td>Source-balanced teaching-unit selection</td>
+<td>Avoids silently omitting a supplied PDF</td>
+<td>Coverage does not prove retention of each PDF's most important concepts</td>
+</tr>
+<tr>
+<td>Deterministic duplicate and quality heuristics</td>
+<td>Testable, predictable selection</td>
+<td>May reject useful conceptual overlap or favor superficial lexical signals</td>
+</tr>
+<tr>
+<td>Instructor-reviewed outline</td>
+<td>Human editorial control before artifact generation</td>
+<td>Requires an additional review step</td>
+</tr>
+<tr>
+<td>Rule-guided instructional ordering</td>
+<td>Reduces obviously misplaced concepts</td>
+<td>Not a validated model of optimal pedagogy</td>
+</tr>
+<tr>
+<td>Source-page-based enrichment</td>
+<td>Does not invent facts at enrichment time</td>
+<td>May miss good paraphrases or select weak nearby text</td>
+</tr>
+<tr>
+<td>Deterministic python-pptx export</td>
+<td>Editable, reliable structure and slide count</td>
+<td>Less design flexibility than interactive professional authoring tools</td>
+</tr>
+<tr>
+<td>Lightweight Python VM deployment</td>
+<td>Proven functional portability on small instances</td>
+<td>No production queue, load balancer, autoscaler or HA arrangement</td>
+</tr>
+<tr>
+<td>Single common smoke request</td>
+<td>Clear and reproducible functional check</td>
+<td>Insufficient for broad performance or content-quality generalization</td>
+</tr>
+</tbody>
+</table>
+<p>Additional limitations include lack of OCR support for arbitrary scanned PDFs, no formal multi-tenant authentication system, absence of load or soak tests, no user study measuring learning outcomes, no verified statistically significant provider ranking, and no formal security audit.</p>
+<hr />
+<h2 id="13-future-development-and-research-directions">13. Future Development and Research Directions</h2>
+<h3 id="131-rigorous-educational-content-evaluation">13.1 Rigorous educational-content evaluation</h3>
+<p>Create an instructor-annotated benchmark spanning multiple technical subjects and PDF formats. Evaluate concept-level precision and recall, unsupported-claim rate, topical redundancy, source coverage, progression quality, human editing time and usefulness to educators. Compare the source-grounded v0.8 workflow to a direct LLM-to-slides baseline, using an explicit scoring rubric.</p>
+<h3 id="132-independent-model-hosting-and-service-resilience">13.2 Independent model hosting and service resilience</h3>
+<p>Move inference to an authorized GPU-capable research or managed endpoint when resources permit. Introduce authenticated model access, TLS, health checks, request queues, bounded concurrency and automated recovery. This would remove the dependence on a particular Windows host and temporary tunnels.</p>
+<h3 id="133-controlled-performance-and-cost-benchmarking">13.3 Controlled performance and cost benchmarking</h3>
+<p>Repeat the same workload many times per provider. Record CPU and memory utilization, storage I/O, model token usage, warm-up state, network latency, generated tokens, end-to-end response distribution and cloud billing. Use repeated trials and controlled conditions before drawing performance or economic conclusions.</p>
+<h3 id="134-document-understanding-improvements">13.4 Document understanding improvements</h3>
+<p>Add optional OCR for image-only PDFs, table and figure extraction, semantic entailment checks for source claims, finer page-span provenance and improved handling of mixed-format academic materials.</p>
+<h3 id="135-production-architecture">13.5 Production architecture</h3>
+<p>Introduce authenticated user sessions, a persistent job queue, bounded document retention, encrypted data storage, structured tracing, deployment automation, container-image locking, CI gates and observability dashboards. These are reasonable extensions, <strong>not implemented production guarantees</strong>.</p>
+<hr />
+<h2 id="14-conclusion">14. Conclusion</h2>
+<p>The AI-Powered Lecture Slide Generator demonstrates an end-to-end, source-aware workflow for converting lecture PDFs into instructor-reviewable teaching outlines and editable PowerPoint presentations. The system combines a configurable open-weight model with deterministic evidence checks, concept filtering, instructional sequencing and structured rendering, giving educators more control than an opaque one-shot generation request.</p>
+<p>The project's multicloud component was successfully validated across <strong>Multipass, Jetstream2, AWS EC2, and Google Compute Engine</strong>. In each environment, the application processed the same three-PDF input, generated a <strong>12-slide</strong> plan representing <strong>all three sources</strong>, and exported a structurally recognizable 12-slide PowerPoint. The regression suite reported <strong>46 passing tests</strong>. These results establish <strong>functional application portability</strong> with centrally hosted Qwen inference; they do not establish independent cloud model deployment, universal factual correctness or a cloud-performance ranking.</p>
+<p>Taken together, the implementation and evidence provide a concrete demonstration of <strong>AI engineering, cloud computing, secure distributed architecture, automated testing, and DevOps discipline</strong> within a single technically grounded course project.</p>
+<hr />
+<h2 id="appendix-a-detailed-verification-results">Appendix A. Detailed Verification Results</h2>
+<p>The tables below contain the supporting measurements for the findings described in Section 9. They are based on one recorded full run per provider and should not be treated as controlled latency comparisons.</p>
+<h3 id="a1-per-provider-end-to-end-verification">A.1 Per-provider end-to-end verification</h3>
+<p>The values below are transcribed from the committed provider reports, collected on <strong>December 10, 2026 UTC</strong> (the evening of December 9 in Chicago).</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th style="text-align: right;">Health</th>
+<th style="text-align: right;">Workspace</th>
+<th style="text-align: right;">Outline HTTP</th>
+<th style="text-align: right;">Outline time (s)</th>
+<th style="text-align: right;">Export HTTP</th>
+<th style="text-align: right;">Export time (s)</th>
+<th style="text-align: right;">Slides</th>
+<th style="text-align: right;">Sources</th>
+<th style="text-align: right;">PPTX bytes</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Multipass</strong></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;"><strong>53.523</strong></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;"><strong>0.077</strong></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">48,290</td>
+<td style="text-align: right;"><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>Jetstream2</strong></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;"><strong>50.372</strong></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;"><strong>0.208</strong></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">48,195</td>
+<td style="text-align: right;"><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>AWS EC2</strong></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;"><strong>56.755</strong></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;"><strong>0.244</strong></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">48,296</td>
+<td style="text-align: right;"><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>Google Cloud</strong></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;"><strong>52.666</strong></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;"><strong>0.520</strong></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">48,290</td>
+<td style="text-align: right;"><strong>PASS</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Primary evidence:</strong></p>
+<ul>
+<li><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/multipass_full.json"><code>reports/multipass_full.json</code></a></li>
+<li><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/jetstream2_full.json"><code>reports/jetstream2_full.json</code></a></li>
+<li><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/aws_full.json"><code>reports/aws_full.json</code></a></li>
+<li><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/google-cloud_full.json"><code>reports/google-cloud_full.json</code></a></li>
+</ul>
+<h3 id="a2-aggregate-verification-summary">A.2 Aggregate verification summary</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Recorded value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Successful full provider tests</td>
+<td style="text-align: right;"><strong>4/4</strong></td>
+</tr>
+<tr>
+<td>Slides exported per test</td>
+<td style="text-align: right;"><strong>12</strong></td>
+</tr>
+<tr>
+<td>PDF sources represented per test</td>
+<td style="text-align: right;"><strong>3</strong></td>
+</tr>
+<tr>
+<td>Mean observed outline duration</td>
+<td style="text-align: right;"><strong>53.329 s</strong></td>
+</tr>
+<tr>
+<td>Shortest observed outline duration</td>
+<td style="text-align: right;"><strong>50.372 s</strong></td>
+</tr>
+<tr>
+<td>Longest observed outline duration</td>
+<td style="text-align: right;"><strong>56.755 s</strong></td>
+</tr>
+<tr>
+<td>Outline-duration range</td>
+<td style="text-align: right;"><strong>6.383 s</strong></td>
+</tr>
+<tr>
+<td>Observed export duration range</td>
+<td style="text-align: right;"><strong>0.077–0.520 s</strong></td>
+</tr>
+<tr>
+<td>Local regression test result</td>
+<td style="text-align: right;"><strong>46 passed</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The relatively short export stage is consistent with a deterministic rendering operation after the longer inference-and-planning stage. However, the times are <strong>single observed runs</strong>, not latency distributions or benchmark repetitions.</p>
+<hr />
+<h2 id="appendix-b-deliverables-and-evidence-index">Appendix B. Deliverables and Evidence Index</h2>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Repository path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Final project report</strong></td>
+<td><code>project/project.md</code></td>
+<td>This document</td>
+</tr>
+<tr>
+<td>Original project proposal/midterm</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/project/midterm.md"><code>project/midterm.md</code></a></td>
+<td>Original goals, designs and proposed evaluation</td>
+</tr>
+<tr>
+<td>Project overview</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/project/README.md"><code>project/README.md</code></a></td>
+<td>Navigation and quick overview</td>
+</tr>
+<tr>
+<td>Supplementary technical report</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/project/final_implementation_report.md"><code>project/final_implementation_report.md</code></a></td>
+<td>Concise final technical summary</td>
+</tr>
+<tr>
+<td>Application source</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/tree/main/src/lecture_slide_generator"><code>src/lecture_slide_generator/</code></a></td>
+<td>FastAPI, inference, planning, and PowerPoint rendering</td>
+</tr>
+<tr>
+<td>Automated tests</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/tree/main/tests"><code>tests/</code></a></td>
+<td>Regression and contract tests</td>
+</tr>
+<tr>
+<td>Common runtime requirements</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/deploy/requirements.runtime.txt"><code>deploy/requirements.runtime.txt</code></a></td>
+<td>Application dependencies</td>
+</tr>
+<tr>
+<td>Deployment runbook</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/deploy/MULTICLOUD_RUNBOOK.md"><code>deploy/MULTICLOUD_RUNBOOK.md</code></a></td>
+<td>Provider access and smoke-test procedures</td>
+</tr>
+<tr>
+<td>Provider summary</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/deploy/PROVIDER_STATUS.md"><code>deploy/PROVIDER_STATUS.md</code></a></td>
+<td>Aggregated outcomes</td>
+</tr>
+<tr>
+<td>Multipass evidence</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/multipass_full.json"><code>reports/multipass_full.json</code></a></td>
+<td>End-to-end result</td>
+</tr>
+<tr>
+<td>Jetstream2 evidence</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/jetstream2_full.json"><code>reports/jetstream2_full.json</code></a></td>
+<td>End-to-end result</td>
+</tr>
+<tr>
+<td>AWS evidence</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/aws_full.json"><code>reports/aws_full.json</code></a></td>
+<td>End-to-end result</td>
+</tr>
+<tr>
+<td>Google Cloud evidence</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/reports/google-cloud_full.json"><code>reports/google-cloud_full.json</code></a></td>
+<td>End-to-end result</td>
+</tr>
+<tr>
+<td>PowerPoint audit</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/tools/audit_pptx.py"><code>tools/audit_pptx.py</code></a></td>
+<td>Structural presentation inspection</td>
+</tr>
+</tbody>
+</table>
+<h3 id="technical-references">Technical references</h3>
+<ol>
+<li>FastAPI. <em>Official Documentation.</em> https://fastapi.tiangolo.com/</li>
+<li>Pydantic. <em>Official Documentation.</em> https://docs.pydantic.dev/</li>
+<li>PyMuPDF. <em>Official Documentation.</em> https://pymupdf.readthedocs.io/</li>
+<li>python-pptx. <em>Official Documentation.</em> https://python-pptx.readthedocs.io/</li>
+<li>Ollama. <em>Official Documentation.</em> https://docs.ollama.com/</li>
+<li>Qwen Team. <em>Qwen2.5 Model Information.</em> https://qwenlm.github.io/blog/qwen2.5/</li>
+<li>Canonical. <em>Multipass Documentation.</em> https://documentation.ubuntu.com/multipass/</li>
+<li>Jetstream2. <em>User Documentation.</em> https://docs.jetstream-cloud.org/</li>
+<li>OpenStack. <em>Documentation.</em> https://docs.openstack.org/</li>
+<li>Amazon Web Services. <em>Amazon EC2 Documentation.</em> https://docs.aws.amazon.com/ec2/</li>
+<li>Google Cloud. <em>Compute Engine Documentation.</em> https://cloud.google.com/compute/docs</li>
+<li>pytest. <em>Documentation.</em> https://docs.pytest.org/</li>
+<li>Cloudmesh AI. <em>Cloudmesh AI VM Source Repository.</em> https://github.com/cloudmesh-ai/cloudmesh-ai-vm</li>
+</ol>
+<hr />
+<h2 id="appendix-c-course-lecture-demo-and-mixed-format-extension">Appendix C. Course-Lecture Demo and Mixed-Format Extension</h2>
+<p>The repository includes a <a href="https://github.com/cloudmesh-ai-luc/ale3665/blob/main/demo/README.md">reproducible course-lecture demonstration</a> using Professor Gregor von Laszewski's original <a href="https://github.com/cloudmesh-ai/cloudmesh-ai-lecture/blob/main/docs/section/cloud/fundamentals/introduction.md">Introduction to Cloud Computing Markdown lecture</a>. The example explains how to upload the original lecture, generate an instructor-reviewable outline, and export a PowerPoint with section-level attribution. The demo is also linked from the <a href="https://cloudmesh-ai-luc.github.io/ale3665/demo/">published Demo page</a>.</p>
+<p>A subsequent input-handling extension accepts text-based PDFs and UTF-8 Markdown (<code>.md</code>, <code>.markdown</code>) in the same staged upload, with an upper bound of <strong>50 MiB per file and 100 MiB combined</strong>. These are byte-size caps, not promises about maximum pages, extracted characters, Qwen inference workload, or cloud-memory capacity. Existing source IDs and the outline/export data contract are preserved; for Markdown, numeric locations refer to sequential text <strong>sections</strong>, not physical pages.</p>
+<p><strong>Verification boundary:</strong> The four-cloud measurements, 46 earlier passing tests, and all quantitative results elsewhere in this report describe the original three-PDF workflow. The new Markdown and larger-upload enhancement requires its own regression checks and live Ollama test before its functionality can be claimed as independently validated on all four providers.</p>
+<hr />
+<p><em>This document is the final technical account of the implemented and tested project. Numerical deployment claims are supported by committed JSON evidence. Unverified proposal goals and prospective enhancements are explicitly identified as limitations or future work.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
